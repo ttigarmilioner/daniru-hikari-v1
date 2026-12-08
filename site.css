@@ -539,6 +539,18 @@ textarea.input{min-height:96px;resize:vertical}
 .page-hero .lead{max-width:54ch}
 .page-hero .hero-actions{margin-top:10px}
 
+/* персонаж в первом экране внутренних страниц: стоит перед солнцем и показывает на заголовок */
+.page-hero--guide{min-height:min(100svh,900px);display:grid;align-items:center}
+.page-hero--guide .container{position:relative;z-index:2;padding-right:clamp(0px,25vw,400px)}
+.page-hero--guide .hero-sun{right:max(var(--gutter),(100vw - var(--container))/2 + 60px);top:44%;width:min(46vh,30vw)}
+.page-guide{position:absolute;z-index:1;right:max(var(--gutter),(100vw - var(--container))/2);bottom:-2px;height:min(86%,760px);aspect-ratio:1/2;pointer-events:none;
+  animation:guide-in-r 1.2s var(--ease-out) calc(var(--intro-delay,0s) + .35s) both}
+.page-guide img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;animation:breathe 5.5s ease-in-out infinite;filter:drop-shadow(0 30px 24px rgb(0 0 0 / .55));transition:rotate .7s var(--ease-out)}
+.page-guide--mirror img{scale:-1 1}
+/* реакция: наводите на главную кнопку — персонаж подаётся к ней */
+.page-hero--guide:has(.hero-actions .btn:hover,.hero-actions .btn:focus-visible) .page-guide img{rotate:-2.5deg}
+@keyframes guide-in-r{from{transform:translateX(56px);opacity:0}}
+
 /* цены */
 .price-head{display:grid;gap:10px}
 .price-head h2{font-size:var(--h3);line-height:1.15;letter-spacing:-.012em}
@@ -721,6 +733,12 @@ textarea.input{min-height:96px;resize:vertical}
   .shot--desk,.shot-note--desk{grid-column:1/-1;grid-row:auto}
   .shot--phone{grid-column:2/6;grid-row:auto;margin-top:32px}
   .shot-note--phone{grid-column:1/-1;grid-row:auto}
+  .page-hero--guide{min-height:0;display:flex;flex-direction:column;padding-bottom:0}
+  .page-hero--guide .container{order:1}
+  .page-hero--guide .page-guide{order:2}
+  .page-hero--guide .container{padding-right:0}
+  .page-guide{position:relative;right:auto;bottom:-2px;display:block;width:auto;height:clamp(280px,46vw,420px);margin:12px var(--gutter) 0 auto}
+  .page-hero--guide .hero-sun{top:auto;bottom:-6%;right:calc(var(--gutter) - 40px);width:clamp(240px,40vw,380px);translate:none}
   .next-link{grid-template-columns:1fr}
   .next-pic{grid-column:1;grid-row:auto;max-width:520px}
 }
@@ -772,7 +790,7 @@ textarea.input{min-height:96px;resize:vertical}
   .hero-actions .btn{width:100%}
   .btn{padding-inline:20px}
   .prices{grid-template-columns:1fr}
-  .page-hero .hero-sun{top:-7vw;right:-22vw;width:56vw;translate:none}
+  .page-hero:not(.page-hero--guide) .hero-sun{top:-7vw;right:-22vw;width:56vw;translate:none}
   .footer-grid>nav,.footer-grid>div:last-child{grid-column:1/-1}
   .letter-head .stamp{width:52px;height:62px}
   .field-pair{grid-template-columns:1fr}
