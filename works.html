@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141110">
+<title>Кейсы — Daniru Hikari</title>
+<meta name="description" content="Девять работ с разбором: лендинги, сайты компаний, интернет-магазины, доработка и концепты. Задача, решение и результат каждого проекта.">
+<link rel="icon" href="assets/dh-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/heading.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/ui.woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="site.js"></script>
+</head>
+<body class="inner">
+<a class="skip-link" href="#main">К содержимому</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 19.5 6.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></symbol>
+  <symbol id="edge" viewBox="0 0 1440 22" preserveAspectRatio="none"><path d="M0 22V8.0L60 14.6L82 12.2L109 3.2L133 7.7L190 8.2L241 11.6L297 7.8L340 15.8L397 11.1L411 14.2L453 14.4L476 13.7L507 10.2L524 11.5L559 8.7L590 14.3L615 6.7L650 12.5L704 13.6L745 6.4L785 10.0L828 14.0L848 7.8L901 9.6L916 3.3L949 15.6L986 10.0L1022 15.9L1065 10.4L1122 12.0L1171 4.7L1223 13.1L1249 4.0L1272 15.2L1315 8.8L1375 12.9L1416 7.4L1436 3.3L1440 5.9V22Z"/></symbol>
+</svg>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Daniru Hikari, на главную"><img src="assets/dh-mark.svg" width="40" height="40" alt=""><span>DANIRU <b>HIKARI</b></span></a>
+  <nav class="site-nav" aria-label="Разделы сайта"><a href="works.html" aria-current="page">Работы</a><a href="index.html#reviews">Отзывы</a><a href="index.html#process">Как работаю</a><a href="index.html#formats">Форматы</a><a href="prices.html">Цены</a><a href="index.html#contact">Контакты</a></nav>
+  <a class="btn btn--primary btn--sm header-cta" href="index.html#contact" data-contact>Обсудить проект</a>
+  <button class="burger" type="button" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><span></span></button>
+</header>
+
+<main id="main">
+<section class="page-hero section--ink" aria-labelledby="page-title">
+  <div class="hero-sun" aria-hidden="true"></div>
+  <div class="container">
+    <nav class="crumbs" aria-label="Вы здесь" data-reveal><a href="index.html">Главная</a><i aria-hidden="true"></i><span aria-current="page">Кейсы</span></nav>
+    <h1 id="page-title" data-reveal>Все <em>кейсы.</em></h1>
+    <p class="lead" data-reveal>Девять работ с&nbsp;разбором: семь сайтов для клиентов и&nbsp;два концепта мастерской. В&nbsp;каждом&nbsp;— что хотел заказчик, что я&nbsp;сделал и&nbsp;что получилось.</p>
+    <div class="filters" id="filters" role="group" aria-label="Фильтр работ" data-reveal><button class="chip" type="button" data-cat="all" aria-pressed="true">Все<sup>9</sup></button><button class="chip" type="button" data-cat="landing" aria-pressed="false">Лендинги<sup>2</sup></button><button class="chip" type="button" data-cat="site" aria-pressed="false">Сайты<sup>1</sup></button><button class="chip" type="button" data-cat="shop" aria-pressed="false">Магазины<sup>2</sup></button><button class="chip" type="button" data-cat="fix" aria-pressed="false">Доработка и редизайн<sup>2</sup></button><button class="chip" type="button" data-cat="concept" aria-pressed="false">Концепты<sup>2</sup></button></div>
+  </div>
+</section>
+
+<section class="section section--paper works-page" aria-label="Список кейсов">
+  <svg class="edge edge--top" aria-hidden="true"><use href="#edge"/></svg>
+  <div class="container">
+    <ol class="cards" id="cards" aria-live="polite">
+      <li class="card" data-cat="landing" data-pos="0" data-reveal style="--tone:#b8834f">
+        <a class="card-frame" href="works/caraush.html" tabindex="-1" aria-hidden="true"><span class="browser"><span class="browser-bar"><i></i><i></i><i></i><span>caraush-atelier.ru</span></span><span class="browser-view"><img src="assets/cases/caraush-640.webp" srcset="assets/cases/caraush-640.webp 640w, assets/cases/caraush.webp 1280w" sizes="(max-width: 767px) 90vw, 46vw" width="640" height="645" loading="lazy" decoding="async" alt=""></span></span><span class="phone"><img src="assets/cases/caraush-m.webp" width="360" height="779" loading="lazy" decoding="async" alt=""></span></a>
+        <div class="card-body">
+          <p class="work-meta"><span class="show-num">01</span><b>Лендинг</b><span>2026</span></p>
+          <h2><a href="works/caraush.html">Caraush Atelier</a></h2>
+          <p>Лендинг личного бренда: корпусная мебель на заказ по индивидуальному проекту.</p>
+          <ul class="tags"><li>WordPress</li><li>Заявки с файлами</li><li>Telegram</li><li>WebP</li></ul>
+        </div>
+      </li>
+      <li class="card" data-cat="shop" data-pos="1" data-reveal style="--tone:#e4571f">
+        <a class="card-frame" href="works/kardan.html" tabindex="-1" aria-hidden="true"><span class="browser"><span class="browser-bar"><i></i><i></i><i></i><span>kardanval.su</span></span><span class="browser-view"><img src="assets/cases/kardan-640.webp" srcset="assets/cases/kardan-640.webp 640w, assets/cases/kardan.webp 1280w" sizes="(max-width: 767px) 90vw, 46vw" width="640" height="1300" loading="lazy" decoding="async" alt=""></span></span><span class="phone"><img src="assets/cases/kardan-m.webp" width="360" height="779" loading="lazy" decoding="async" alt=""></span></a>
+        <div class="card-body">
+          <p class="work-meta"><span class="show-num">02</span><b>Интернет-магазин</b><span>2026</span></p>
+          <h2><a href="works/kardan.html">ОМК</a></h2>
+          <p>Оптовый магазин карданных валов для грузовой, карьерной и спецтехники.</p>
+          <ul class="tags"><li>WordPress</li><li>WooCommerce</li><li>Импорт прайса</li><li>Поиск по артикулу</li></ul>
+        </div>
+      </li>
+      <li class="card" data-cat="landing" data-pos="2" data-reveal style="--tone:#f0691c">
+        <a class="card-frame" href="works/burelom.html" tabindex="-1" aria-hidden="true"><span class="browser"><span class="browser-bar"><i></i><i></i><i></i><span>burelom.duowebcore.ru</span></span><span class="browser-view"><img src="assets/cases/burelom-640.webp" srcset="assets/cases/burelom-640.webp 640w, assets/cases/burelom.webp 1280w" sizes="(max-width: 767px) 90vw, 46vw" width="640" height="1300" loading="lazy" decoding="async" alt=""></span></span><span class="phone"><img src="assets/cases/burelom-m.webp" width="360" height="779" loading="lazy" decoding="async" alt=""></span></a>
+        <div class="card-body">
+          <p class="work-meta"><span class="show-num">03</span><b>Лендинг</b><span>2026</span></p>
+          <h2><a href="works/burelom.html">Бурелом</a></h2>
+          <p>Лендинг услуг алмазного бурения и резки бетона с калькулятором стоимости.</p>
+          <ul class="tags"><li>WordPress</li><li>ACF</li><li>GSAP</li><li>Калькулятор</li><li>PDF-прайс</li></ul>
+        </div>
+      </li>
+      <li class="card" data-cat="site" data-pos="3" data-reveal style="--tone:#c2185b">
+        <a class="card-frame" href="works/label.html" tabindex="-1" aria-hidden="true"><span class="browser"><span class="browser-bar"><i></i><i></i><i></i><span>label-sticker.ru</span></span><span class="browser-view"><img src="assets/cases/label-640.webp" srcset="assets/cases/label-640.webp 640w, assets/cases/label.webp 1280w" sizes="(max-width: 767px) 90vw, 46vw" width="640" height="1300" loading="lazy" decoding="async" alt=""></span></span><span class="phone"><img src="assets/cases/label-m.webp" width="360" height="779" loading="lazy" decoding="async" alt=""></span></a>
+        <div class="card-body">
+          <p class="work-meta"><span class="show-num">04</span><b>Корпоративный сайт</b><span>2026</span></p>
+          <h2><a href="works/label.html">Label Sticker</a></h2>
+          <p>Сайт производителя самоклеящихся термоэтикеток: каталог, отрасли, блог.</p>
+          <ul class="tags"><li>HTML, CSS, JS</li><li>GSAP</li><li>Каталог</li><li>Блог</li></ul>
+        </div>
+      </li>
+      <li class="card" data-cat="shop" data-pos="0" data-reveal style="--tone:#12806c">
+        <a class="card-frame" href="works/pharmalord.html" tabindex="-1" aria-hidden="true"><span class="browser"><span class="browser-bar"><i></i><i></i><i></i><span>pharmalord.duowebcore.ru</span></span><span class="browser-view"><img src="assets/cases/pharmalord-640.webp" srcset="assets/cases/pharmalord-640.webp 640w, assets/cases/pharmalord.webp 1280w" sizes="(max-width: 767px) 90vw, 46vw" width="640" height="1300" loading="lazy" decoding="async" alt=""></span></span><span class="phone"><img src="assets/cases/pharmalord-m.webp" width="360" height="779" loading="lazy" decoding="async" alt=""></span></a>
+        <div class="card-body">
+          <p class="work-meta"><span class="show-num">05</span><b>B2B-магазин</b><span>2026</span></p>
+          <h2><a href="works/pharmalord.html">Фарма Лорд</a></h2>
+          <p>B2B-магазин медицинских расходных материалов для клиник, аптек и медцентров.</p>
+          <ul class="tags"><li>WordPress</li><li>WooCommerce</li><li>B2B</li><li>Заказ по счёту</li></ul>
+        </div>
+      </li>
+      <li class="card" data-cat="fix" data-pos="1" data-reveal style="--tone:#8a6b47">
+        <a class="card-frame" href="works/verde.html" tabindex="-1" aria-hidden="true"><span class="browser"><span class="browser-bar"><i></i><i></i><i></i><span>verde.duowebcore.ru</span></span><span class="browser-view"><img src="assets/cases/verde-640.webp" srcset="assets/cases/verde-640.webp 640w, assets/cases/verde.webp 1280w" sizes="(max-width: 767px) 90vw, 46vw" width="640" height="1300" loading="lazy" decoding="async" alt=""></span></span><span class="phone"><img src="assets/cases/verde-m.webp" width="360" height="779" loading="lazy" decoding="async" alt=""></span></a>
+        <div class="card-body">
+          <p class="work-meta"><span class="show-num">06</span><b>Редизайн</b><span>2026</span></p>
+          <h2><a href="works/verde.html">Verde</a></h2>
+          <p>Редизайн сайта компании по архитектурному остеклению, русская и английская версии.</p>
+          <ul class="tags"><li>1С-Битрикс</li><li>RU / EN</li><li>Просмотр 360°</li></ul>
+        </div>
+      </li>
+      <li class="card" data-cat="fix" data-pos="2" data-reveal style="--tone:#0aa24e">
+        <a class="card-frame" href="works/uuprof.html" tabindex="-1" aria-hidden="true"><span class="browser"><span class="browser-bar"><i></i><i></i><i></i><span>uuprof.ru</span></span><span class="browser-view"><img src="assets/cases/uuprof-640.webp" srcset="assets/cases/uuprof-640.webp 640w, assets/cases/uuprof.webp 1280w" sizes="(max-width: 767px) 90vw, 46vw" width="640" height="1300" loading="lazy" decoding="async" alt=""></span></span><span class="phone"><img src="assets/cases/uuprof-m.webp" width="360" height="779" loading="lazy" decoding="async" alt=""></span></a>
+        <div class="card-body">
+          <p class="work-meta"><span class="show-num">07</span><b>Доработка</b><span>2026</span></p>
+          <h2><a href="works/uuprof.html">СтройКапитал</a></h2>
+          <p>Доработка сайта строительной компании: дома из бруса под ключ в Улан-Удэ.</p>
+          <ul class="tags"><li>Tilda</li><li>Zero Block</li><li>Блог</li></ul>
+        </div>
+      </li>
+      <li class="card" data-cat="concept" data-pos="3" data-reveal style="--tone:#c8321f">
+        <a class="card-frame card-frame--cover" href="works/art.html" tabindex="-1" aria-hidden="true"><span class="work-cover"><img src="assets/paired-exhibition-800.webp" srcset="assets/paired-exhibition-800.webp 800w, assets/paired-exhibition-1536.webp 1536w" sizes="(max-width: 767px) 90vw, 46vw" width="800" height="533" loading="lazy" decoding="async" alt=""></span></a>
+        <div class="card-body">
+          <p class="work-meta"><span class="show-num">08</span><b>Концепт · Выставка</b><span>2026</span></p>
+          <h2><a href="works/art.html">Искусство будущего</a></h2>
+          <p>Концепт сайта выставки: первый экран работает как музейная афиша.</p>
+          <ul class="tags"><li>Дизайн-концепт</li><li>Афиша</li><li>Адаптив</li></ul>
+        </div>
+      </li>
+      <li class="card" data-cat="concept" data-pos="0" data-reveal style="--tone:#a9d92f">
+        <a class="card-frame card-frame--cover" href="works/conf.html" tabindex="-1" aria-hidden="true"><span class="work-cover"><img src="assets/paired-conference-800.webp" srcset="assets/paired-conference-800.webp 800w, assets/paired-conference-1536.webp 1536w" sizes="(max-width: 767px) 90vw, 46vw" width="800" height="533" loading="lazy" decoding="async" alt=""></span></a>
+        <div class="card-body">
+          <p class="work-meta"><span class="show-num">09</span><b>Концепт · Конференция</b><span>2026</span></p>
+          <h2><a href="works/conf.html">Дизайн. Технологии. Будущее.</a></h2>
+          <p>Концепт лендинга конференции о дизайне, технологиях и человеческом опыте.</p>
+          <ul class="tags"><li>Дизайн-концепт</li><li>Лендинг события</li><li>Адаптив</li></ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+  <svg class="edge edge--bottom" aria-hidden="true"><use href="#edge"/></svg>
+</section>
+
+<section class="section section--ink" aria-label="Обсудить проект">
+  <div class="container cta-band">
+    <div class="section-head" style="margin:0">
+      <p class="eyebrow" data-reveal>Нужен похожий сайт</p>
+      <h2 data-reveal><span>Расскажите о&nbsp;задаче&nbsp;— <em>назову цену и&nbsp;срок.</em></span></h2>
+    </div>
+    <div class="hero-actions" data-reveal>
+      <a class="btn btn--primary" href="index.html#contact" data-kind="Пока не знаю">Обсудить проект<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--ghost" href="https://t.me/bestysad" target="_blank" rel="noopener">Написать в Telegram<svg class="arrow" aria-hidden="true"><use href="#i-out"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" data-parallax>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about"><a class="brand" href="index.html" aria-label="Daniru Hikari, на главную"><img src="assets/dh-mark.svg" width="40" height="40" loading="lazy" alt=""><span>DANIRU <b>HIKARI</b></span></a><p>Дизайн и&nbsp;разработка сайтов под&nbsp;ключ. Лендинги, сайты компаний, интернет-магазины, доработка.</p></div>
+      <nav aria-label="Разделы в подвале"><h4>Сайт</h4><ul><li><a href="works.html">Все кейсы</a></li><li><a href="index.html#reviews">Отзывы</a></li><li><a href="index.html#process">Как работаю</a></li><li><a href="index.html#formats">Форматы</a></li><li><a href="prices.html">Цены и сроки</a></li><li><a href="index.html#faq">Вопросы</a></li></ul></nav>
+      <div><h4>Связаться</h4><ul><li><a href="https://t.me/bestysad" target="_blank" rel="noopener">Telegram · @bestysad</a></li><li><a href="https://profi.ru/profile/NisimuraDN/" target="_blank" rel="noopener">Профи.ру</a></li><li><a href="https://www.avito.ru/8216974468" target="_blank" rel="noopener">Авито</a></li><li><a href="index.html#contact" data-contact>Оставить заявку</a></li></ul></div>
+    </div>
+    <p class="footer-word" aria-hidden="true">DANIRU <em>HIKARI</em></p>
+    <div class="footer-base"><span>© 2026 Daniru Hikari</span><span>Сделано в собственной мастерской</span></div>
+  </div>
+</footer>
+
+<dialog class="menu" id="menu" aria-label="Меню сайта">
+  <div class="menu-bar"><span class="brand"><img src="assets/dh-mark.svg" width="40" height="40" loading="lazy" alt=""><span>DANIRU <b>HIKARI</b></span></span><button class="menu-close" type="button" aria-label="Закрыть меню"></button></div>
+  <nav aria-label="Разделы сайта">
+    <a href="works.html" style="--i:0" aria-current="page"><small>01</small>Работы</a>
+    <a href="index.html#reviews" style="--i:1"><small>02</small>Отзывы</a>
+    <a href="index.html#process" style="--i:2"><small>03</small>Как работаю</a>
+    <a href="index.html#formats" style="--i:3"><small>04</small>Форматы</a>
+    <a href="prices.html" style="--i:4"><small>05</small>Цены и сроки</a>
+    <a href="index.html#contact" style="--i:5"><small>06</small>Контакты</a>
+  </nav>
+  <div class="menu-foot"><a class="btn btn--primary" href="index.html#contact" data-contact>Обсудить проект</a><a class="btn btn--ghost" href="works.html">Все кейсы</a></div>
+</dialog>
+</body>
+</html>

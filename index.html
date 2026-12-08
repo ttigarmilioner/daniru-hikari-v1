@@ -5,41 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#141110">
 <title>Daniru Hikari — дизайн и разработка сайтов</title>
-<meta name="description" content="Дизайн и разработка сайтов под ключ: лендинги, сайты компаний, интернет-магазины, доработка. Рейтинг 5,0 на Профи.ру.">
+<meta name="description" content="Дизайн и разработка сайтов под ключ: лендинги, сайты компаний, интернет-магазины, доработка. Больше 30 сайтов в портфолио, рейтинг 5,0 на Профи.ру.">
 <link rel="icon" href="assets/dh-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/heading.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/ui.woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
-<script>
-(function(){var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('hikari-intro')&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-on');d.style.setProperty('--intro-delay','1.2s');sessionStorage.setItem('hikari-intro','1')}}catch(e){}})();
-</script>
-<script defer src="data.js"></script>
+<script>document.documentElement.classList.add('js')</script>
 <script defer src="site.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#works">К содержимому</a>
+
+<!-- Заставка с тушью: один раз за сессию, рисуется в site.js -->
+<dialog class="overture" id="overture" aria-label="Открытие мастерской Daniru Hikari">
+  <img class="wash-source" src="assets/sumi-wash-1440.webp" alt="" hidden>
+  <canvas class="wash-surface" aria-hidden="true"></canvas>
+  <div class="overture-mark"><img src="assets/seal-208.webp" width="208" height="181" alt=""><strong>DANIRU <b>HIKARI</b></strong></div>
+  <form method="dialog" class="overture-skip"><button type="submit">Пропустить</button></form>
+</dialog>
+<script>
+(function(){var d=document.documentElement,o=document.getElementById('overture');try{if(sessionStorage.getItem('hikari-intro')||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches||!o.showModal)return;sessionStorage.setItem('hikari-intro','1');d.classList.add('intro-on');d.style.setProperty('--intro-delay',matchMedia('(max-width: 740px)').matches?'1s':'1.7s');o.showModal()}catch(e){}})();
+</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 10 18 19.5 6.5"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></symbol>
-  <symbol id="i-tg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.1 2.9 11.2c-.9.4-.9 1.1 0 1.4l4.6 1.5 1.8 5.5c.2.6.5.7 1 .3l2.6-2.2 4.7 3.5c.6.3 1.1.1 1.3-.7L22.6 5c.2-.9-.4-1.3-1.2-.9zM9.6 14.4l8.300-5.300c.4-.2.700 0 .4.200l-6.800 6.200-.3 3.200z"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></symbol>
   <symbol id="edge" viewBox="0 0 1440 22" preserveAspectRatio="none"><path d="M0 22V8.0L60 14.6L82 12.2L109 3.2L133 7.7L190 8.2L241 11.6L297 7.8L340 15.8L397 11.1L411 14.2L453 14.4L476 13.7L507 10.2L524 11.5L559 8.7L590 14.3L615 6.7L650 12.5L704 13.6L745 6.4L785 10.0L828 14.0L848 7.8L901 9.6L916 3.3L949 15.6L986 10.0L1022 15.9L1065 10.4L1122 12.0L1171 4.7L1223 13.1L1249 4.0L1272 15.2L1315 8.8L1375 12.9L1416 7.4L1436 3.3L1440 5.9V22Z"/></symbol>
 </svg>
 
-<div class="intro" aria-hidden="true"><div class="intro-seal"><img src="assets/seal-208.webp" width="208" height="181" alt=""><strong>DANIRU <b>HIKARI</b></strong></div></div>
 <div class="progress" aria-hidden="true"></div>
 
+<!-- @header -->
 <header class="site-header">
   <a class="brand" href="#top" aria-label="Daniru Hikari, в начало"><img src="assets/dh-mark.svg" width="40" height="40" alt=""><span>DANIRU <b>HIKARI</b></span></a>
-  <nav class="site-nav" aria-label="Разделы сайта">
-    <a href="#works">Работы</a><a href="#reviews">Отзывы</a><a href="#process">Как работаю</a><a href="#formats">Форматы</a><a href="prices.html">Цены</a><a href="#contact">Контакты</a>
-  </nav>
+  <nav class="site-nav" aria-label="Разделы сайта"><a href="#works">Работы</a><a href="#reviews">Отзывы</a><a href="#process">Как работаю</a><a href="#formats">Форматы</a><a href="prices.html">Цены</a><a href="#contact">Контакты</a></nav>
   <a class="btn btn--primary btn--sm header-cta" href="#contact" data-contact>Обсудить проект</a>
   <button class="burger" type="button" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><span></span></button>
 </header>
+<!-- /@header -->
 
 <main>
 <!-- ═════ Первый экран ═════ -->
@@ -49,7 +54,6 @@
   <canvas class="hero-petals" aria-hidden="true"></canvas>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow" style="--i:0">Веб-мастерская Daniru Hikari</p>
       <h1><span class="line" style="--l:0"><span>Ваш следующий</span></span><span class="line" style="--l:1"><span>сайт создам <em>я</em><i class="dot">.</i></span></span></h1>
       <p class="hero-lead" style="--i:1">Дизайн и разработка сайтов под&nbsp;ключ: лендинги, сайты компаний и&nbsp;интернет-магазины.</p>
       <div class="hero-actions" style="--i:2">
@@ -59,11 +63,11 @@
       <ul class="hero-facts" style="--i:3">
         <li><b data-count="5.0">5,0</b><span>рейтинг на Профи.ру</span></li>
         <li><b data-count="21">21</b><span>отзыв клиентов</span></li>
-        <li><b data-count="7">7</b><span>сайтов в портфолио</span></li>
+        <li><b data-count="30" data-suffix="+">30+</b><span>сайтов в портфолио</span></li>
       </ul>
     </div>
     <div class="hero-stage">
-      <a class="hero-sheet" href="#work=art" aria-label="Концепт сайта выставки «Искусство будущего». Открыть кейс">
+      <a class="hero-sheet" href="works/art.html" aria-label="Концепт сайта выставки «Искусство будущего». Открыть кейс">
         <img src="assets/art-800.webp" srcset="assets/art-800.webp 800w, assets/art-1536.webp 1536w" sizes="(max-width: 1023px) 78vw, 640px" width="1536" height="1024" alt="" fetchpriority="high" draggable="false">
         <span class="sheet-copy"><span class="eyebrow">Концепт · Выставка</span><strong>Искусство <em>будущего</em></strong></span>
         <span class="sheet-open">Открыть кейс<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
@@ -71,7 +75,6 @@
       <div class="hero-guide" aria-hidden="true"><img src="assets/guide-stage.webp" width="500" height="1000" alt="" draggable="false"></div>
     </div>
   </div>
-  <a class="scroll-cue" href="#works"><i aria-hidden="true"></i>К работам</a>
 </section>
 
 <div class="ticker" aria-hidden="true">
@@ -79,69 +82,147 @@
   <ul><li>Лендинги</li><li>Сайты компаний</li><li>Интернет-магазины</li><li>Редизайн</li><li>Доработка</li><li>WordPress</li><li>WooCommerce</li><li>Tilda</li><li>1С-Битрикс</li></ul>
 </div>
 
-<!-- ═════ Работы ═════ -->
+<!-- ═════ Работы: три кейса, остальные на works.html ═════ -->
 <section class="section section--paper" id="works" aria-labelledby="works-title">
   <div class="container">
-    <div class="section-head works-head">
-      <div style="display:grid;gap:18px">
-        <p class="eyebrow" data-reveal>Портфолио</p>
-        <h2 id="works-title" data-reveal><span>Избранные <em>работы.</em></span></h2>
-      </div>
-      <p class="lead" data-reveal style="max-width:38ch">Сайты, которые уже работают у&nbsp;клиентов. Откройте кейс, чтобы увидеть задачу, решение и&nbsp;результат.</p>
-      <div class="filters" id="filters" role="group" aria-label="Фильтр работ" data-reveal></div>
+    <div class="shead">
+      <p class="shead-index" data-reveal><span>01</span>Кейсы</p>
+      <h2 id="works-title" data-reveal><span>Избранные <em>работы.</em></span></h2>
+      <p class="lead shead-lead" data-reveal>Сайты, которые уже работают у&nbsp;клиентов. В&nbsp;каждом кейсе&nbsp;— что хотел заказчик, что я&nbsp;сделал и&nbsp;какой получился результат.</p>
     </div>
-    <div class="works-grid" id="works-grid" aria-live="polite"></div>
-    <noscript><p class="lead">Работы: Caraush Atelier, ОМК, Бурелом, Label Sticker, Фарма Лорд, Verde, СтройКапитал. Включите JavaScript, чтобы открыть кейсы.</p></noscript>
+<!-- @showcase -->
+<div class="showcase">
+    <article class="show show--1" data-reveal style="--tone:#b8834f">
+      <a class="show-frame" href="works/caraush.html" tabindex="-1" aria-hidden="true"><span class="browser"><span class="browser-bar"><i></i><i></i><i></i><span>caraush-atelier.ru</span></span><span class="browser-view"><img src="assets/cases/caraush-640.webp" srcset="assets/cases/caraush-640.webp 640w, assets/cases/caraush.webp 1280w" sizes="(max-width: 1023px) 90vw, 54vw" width="640" height="645" loading="lazy" decoding="async" alt=""></span></span><span class="phone"><img src="assets/cases/caraush-m.webp" width="360" height="779" loading="lazy" decoding="async" alt=""></span></a>
+      <div class="show-body">
+        <p class="work-meta"><span class="show-num">01</span><b>Лендинг</b><span>2026</span></p>
+        <h3><a href="works/caraush.html">Caraush Atelier</a></h3>
+        <p>Лендинг личного бренда: корпусная мебель на заказ по индивидуальному проекту.</p>
+        <a class="link" href="works/caraush.html" tabindex="-1" aria-hidden="true">Смотреть кейс<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+    <article class="show show--2" data-reveal style="--tone:#e4571f">
+      <a class="show-frame show-frame--phone" href="works/kardan.html" tabindex="-1" aria-hidden="true"><span class="phone phone--solo"><img src="assets/cases/kardan-m.webp" width="360" height="779" loading="lazy" decoding="async" alt=""></span></a>
+      <div class="show-body">
+        <p class="work-meta"><span class="show-num">02</span><b>Интернет-магазин</b><span>2026</span></p>
+        <h3><a href="works/kardan.html">ОМК</a></h3>
+        <p>Оптовый магазин карданных валов для грузовой, карьерной и спецтехники.</p>
+        <a class="link" href="works/kardan.html" tabindex="-1" aria-hidden="true">Смотреть кейс<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+    <a class="all-cases" href="works.html" data-reveal>
+      <svg class="all-cases-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="ring-path" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0"/></defs><text><textPath href="#ring-path" textLength="508">все кейсы · 9 работ · все кейсы · 9 работ ·</textPath></text></svg>
+      <span class="all-cases-label">Смотреть все кейсы<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+    <article class="show show--3" data-reveal style="--tone:#c2185b">
+      <a class="show-frame show-frame--cover" href="works/label.html" tabindex="-1" aria-hidden="true"><span class="work-cover"><img src="assets/cases/label-paired-800.webp" srcset="assets/cases/label-paired-800.webp 800w, assets/cases/label-paired.webp 1536w" sizes="(max-width: 1023px) 90vw, 66vw" width="800" height="533" loading="lazy" decoding="async" alt=""></span></a>
+      <div class="show-body">
+        <p class="work-meta"><span class="show-num">03</span><b>Корпоративный сайт</b><span>2026</span></p>
+        <h3><a href="works/label.html">Label Sticker</a></h3>
+        <p>Сайт производителя самоклеящихся термоэтикеток: каталог, отрасли, блог.</p>
+        <a class="link" href="works/label.html" tabindex="-1" aria-hidden="true">Смотреть кейс<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </article>
+  </div>
+<!-- /@showcase -->
   </div>
   <svg class="edge edge--top" aria-hidden="true"><use href="#edge"/></svg>
   <svg class="edge edge--bottom" aria-hidden="true"><use href="#edge"/></svg>
 </section>
 
-<!-- ═════ Отзывы ═════ -->
+<!-- ═════ Отзывы: три на главной, остальные на Профи.ру ═════ -->
 <section class="section section--ink reviews" id="reviews" aria-labelledby="reviews-title">
-  <div class="container reviews-grid">
-    <div class="reviews-aside">
-      <p class="eyebrow" data-reveal>Отзывы с Профи.ру</p>
+  <div class="container">
+    <div class="shead">
+      <p class="shead-index" data-reveal><span>02</span>Отзывы</p>
       <h2 id="reviews-title" data-reveal><span>Слово <em>клиентам.</em></span></h2>
-      <p class="lead" data-reveal>Все отзывы оставлены заказчиками на Профи.ру и&nbsp;проверены площадкой. Тексты&nbsp;— без правок.</p>
-      <div class="rating" data-reveal>
+      <p class="lead shead-lead" data-reveal>Отзывы оставлены заказчиками на&nbsp;Профи.ру, тексты без правок.</p>
+      <div class="shead-side rating" data-reveal>
         <b data-count="5.0">5,0</b>
         <div class="stars" aria-label="Оценка 5 из 5">
           <svg style="--i:0" aria-hidden="true"><use href="#i-star"/></svg><svg style="--i:1" aria-hidden="true"><use href="#i-star"/></svg><svg style="--i:2" aria-hidden="true"><use href="#i-star"/></svg><svg style="--i:3" aria-hidden="true"><use href="#i-star"/></svg><svg style="--i:4" aria-hidden="true"><use href="#i-star"/></svg>
         </div>
-        <span>21 отзыв, все с&nbsp;оценкой «5»</span>
+        <span>21 отзыв на&nbsp;Профи.ру, все с&nbsp;оценкой «5»</span>
       </div>
-      <a class="link" href="https://profi.ru/profile/NisimuraDN/reviews/" target="_blank" rel="noopener" data-reveal>Читать на Профи.ру<svg aria-hidden="true"><use href="#i-out"/></svg></a>
     </div>
-    <div>
-      <div class="notes" id="notes"></div>
-      <div class="reviews-more"><button class="btn btn--ghost" type="button" id="notes-more" aria-expanded="false" aria-controls="notes">Показать все 21 отзыв</button></div>
-    </div>
+<!-- @reviews -->
+<div class="voices">
+    <figure class="voice voice--lead" data-reveal>
+      <div class="stars" aria-label="Оценка 5 из 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+      <blockquote>Сайт выглядит именно так, как я и хотела - прекрасно! В процессе работы все мои пожелания были выполнены, на все вопросы получала быстрые ответы, все отлично функционирует и находится на своих местах. Очень понравился творческий подход, выдержка и позитивное общение, так как я не была самым легким клиентом)</blockquote>
+      <figcaption><span class="voice-avatar" aria-hidden="true">В</span><span class="voice-name">Вера Константиновна Могылдя</span><span class="voice-meta">30 ноября 2026 · Корпоративный сайт</span></figcaption>
+      <a class="voice-case" href="works/caraush.html">Кейс: Caraush Atelier<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </figure>
+    <figure class="voice" data-reveal>
+      <div class="stars" aria-label="Оценка 5 из 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+      <blockquote>Отличный специалист! Помог отредактировать и оформить лендинг настольной игры о вине: быстро разобрался в задаче, предложил варианты визуальных решений, учёл все пожелания. Дизайн получился стильным, понятным и хорошо передаёт атмосферу игры. Очень комфортная коммуникация и качественный результат! Спасибо!</blockquote>
+      <figcaption><span class="voice-avatar" aria-hidden="true">М</span><span class="voice-name">Мария</span><span class="voice-meta">19 сентября 2026 · Landing page · Доработка · Tilda</span></figcaption>
+      
+    </figure>
+    <figure class="voice" data-reveal>
+      <div class="stars" aria-label="Оценка 5 из 5"><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg><svg aria-hidden="true"><use href="#i-star"/></svg></div>
+      <blockquote>Все отлично. Сайт сделали очень быстро, Данил всегда был на связи и отвечал на все вопросы. Настроили интернет магазин/все интеграции. Большое спасибо !)</blockquote>
+      <figcaption><span class="voice-avatar" aria-hidden="true">Ю</span><span class="voice-name">Юлия</span><span class="voice-meta">30 августа 2026 · Интернет-магазин · Tilda</span></figcaption>
+      
+    </figure>
+  </div>
+<!-- /@reviews -->
+    <div class="works-more"><a class="btn btn--ghost" href="https://profi.ru/profile/NisimuraDN/reviews/" target="_blank" rel="noopener">Все 21 отзыв на Профи.ру<svg class="arrow" aria-hidden="true"><use href="#i-out"/></svg></a></div>
   </div>
 </section>
 
-<!-- ═════ Процесс ═════ -->
-<section class="section section--paper" id="process" aria-labelledby="process-title">
-  <div class="container process-grid">
-    <div class="process-aside">
-      <p class="eyebrow" data-reveal>Как работаю</p>
-      <h2 id="process-title" data-reveal><span>Как рождается <em>сайт.</em></span></h2>
-      <p class="lead" data-reveal>Пять шагов от первого сообщения до работающего сайта. На каждом вы видите результат и&nbsp;можете его поправить.</p>
-      <figure class="process-photo" data-reveal="zoom" data-parallax>
-        <img src="assets/bound-album-800.webp" srcset="assets/bound-album-480.webp 480w, assets/bound-album-800.webp 800w, assets/bound-album-1536.webp 1536w" sizes="(max-width: 1023px) 92vw, 520px" width="1536" height="1024" loading="lazy" decoding="async" alt="Рабочий альбом в красном переплёте на столе с кистью и краской">
-        <figcaption>Рабочий альбом Daniru Hikari</figcaption>
-      </figure>
+<!-- ═════ Процесс: шаги едут вбок, пока страница прокручивается ═════ -->
+<section class="section section--paper process" id="process" aria-labelledby="process-title">
+  <div class="process-pin">
+    <div class="container">
+      <div class="shead">
+        <p class="shead-index" data-reveal><span>03</span>Как работаю</p>
+        <h2 id="process-title" data-reveal><span>Как рождается <em>сайт.</em></span></h2>
+        <p class="lead shead-lead" data-reveal>Пять шагов от&nbsp;первого сообщения до&nbsp;работающего сайта. На&nbsp;каждом вы видите результат и&nbsp;можете его поправить.</p>
+      </div>
     </div>
-    <div style="display:grid;gap:clamp(28px,4vw,48px)">
-      <ol class="steps" id="steps">
-        <li class="step"><span class="step-seal" aria-hidden="true"></span><div class="step-body"><h3>Знакомство</h3><p>Обсуждаем задачу, смотрим сайты, которые вам нравятся. Фиксирую объём работ, цену и&nbsp;срок&nbsp;— до начала работы.</p><small>Итог: цена и срок</small></div></li>
-        <li class="step"><span class="step-seal" aria-hidden="true"></span><div class="step-body"><h3>Структура</h3><p>Собираю прототип: какие блоки будут на странице, в&nbsp;каком порядке и&nbsp;что в&nbsp;них написано.</p><small>Итог: прототип</small></div></li>
-        <li class="step"><span class="step-seal" aria-hidden="true"></span><div class="step-body"><h3>Дизайн</h3><p>Рисую первый экран и&nbsp;согласую с&nbsp;вами стиль. После этого оформляю остальные страницы.</p><small>Итог: макет</small></div></li>
-        <li class="step"><span class="step-seal" aria-hidden="true"></span><div class="step-body"><h3>Разработка</h3><p>Собираю сайт, адаптирую под телефоны, подключаю формы заявок и&nbsp;аналитику. Показываю на тестовом адресе.</p><small>Итог: сайт на тестовом адресе</small></div></li>
-        <li class="step"><span class="step-seal" aria-hidden="true"></span><div class="step-body"><h3>Запуск</h3><p>Переношу сайт на ваш домен, передаю все доступы и&nbsp;показываю, как менять тексты и&nbsp;фотографии.</p><small>Итог: сайт на вашем домене</small></div></li>
+    <div class="process-viewport">
+      <ol class="rail" id="rail">
+        <li class="rail-photo" aria-hidden="true"><img src="assets/bound-album-800.webp" srcset="assets/bound-album-480.webp 480w, assets/bound-album-800.webp 800w" sizes="(max-width: 1023px) 92vw, 420px" width="1536" height="1024" loading="lazy" decoding="async" alt=""></li>
+        <li class="pstep">
+          <div class="pv pv-chat" aria-hidden="true"><span class="bubble">Нужен сайт для мастерской мебели</span><span class="bubble bubble--me">Расскажите, кому продаёте. Назову цену и&nbsp;срок</span></div>
+          <span class="pstep-num" aria-hidden="true">01</span><h3>Знакомство</h3>
+          <p>Обсуждаем задачу, смотрим сайты, которые вам нравятся. Фиксирую объём работ, цену и&nbsp;срок до&nbsp;начала работы.</p>
+          <small class="pstep-result">Итог: цена и срок</small>
+        </li>
+        <li class="pstep">
+          <div class="pv pv-wire" aria-hidden="true"><i class="w-nav"></i><i class="w-hero"></i><i class="w-text"></i><i class="w-text w-text--short"></i><i class="w-btn"></i><i class="w-card"></i><i class="w-card"></i><i class="w-card"></i></div>
+          <span class="pstep-num" aria-hidden="true">02</span><h3>Структура</h3>
+          <p>Собираю прототип: какие блоки будут на&nbsp;странице, в&nbsp;каком порядке и&nbsp;что в&nbsp;них написано.</p>
+          <small class="pstep-result">Итог: прототип</small>
+        </li>
+        <li class="pstep">
+          <div class="pv pv-style" aria-hidden="true"><b>Aa</b><span style="--c:#c8321f"></span><span style="--c:#141110"></span><span style="--c:#e7dac1"></span><span style="--c:#b8834f"></span></div>
+          <span class="pstep-num" aria-hidden="true">03</span><h3>Дизайн</h3>
+          <p>Рисую первый экран и&nbsp;согласую с&nbsp;вами стиль. После этого оформляю остальные страницы.</p>
+          <small class="pstep-result">Итог: макет</small>
+        </li>
+        <li class="pstep">
+          <div class="pv pv-code" aria-hidden="true"><i style="--w:46%"></i><i style="--w:72%;--x:1"></i><i style="--w:58%;--x:2"></i><i style="--w:66%;--x:2"></i><i style="--w:38%;--x:1"></i><i style="--w:52%"></i><span class="pv-phone"></span></div>
+          <span class="pstep-num" aria-hidden="true">04</span><h3>Разработка</h3>
+          <p>Собираю сайт, адаптирую под телефоны, подключаю формы заявок и&nbsp;аналитику. Показываю на&nbsp;тестовом адресе.</p>
+          <small class="pstep-result">Итог: сайт на тестовом адресе</small>
+        </li>
+        <li class="pstep">
+          <div class="pv pv-url" aria-hidden="true"><span class="pv-bar"><i class="pv-lock"></i>ваш-домен.ru</span><span class="pv-ok"><svg><use href="#i-check"/></svg>Сайт опубликован</span></div>
+          <span class="pstep-num" aria-hidden="true">05</span><h3>Запуск</h3>
+          <p>Переношу сайт на&nbsp;ваш домен, передаю все доступы и&nbsp;показываю, как менять тексты и&nbsp;фотографии.</p>
+          <small class="pstep-result">Итог: сайт на вашем домене</small>
+        </li>
+        <li class="pay-ticket">
+          <p class="pay-kicker">Оплата</p>
+          <b>50 / 50</b>
+          <p>Половина перед стартом, половина&nbsp;— когда сайт готов. Крупные проекты делю на&nbsp;три части: 40&nbsp;/&nbsp;40&nbsp;/&nbsp;20.</p>
+          <a class="link" href="prices.html">Цены и сроки<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </li>
       </ol>
-      <div class="pay" data-reveal><b>50 / 50</b><p>Половина перед стартом, половина&nbsp;— когда сайт готов. На&nbsp;крупных проектах делю оплату на три части: 40&nbsp;/ 40&nbsp;/ 20.</p></div>
     </div>
+    <div class="container process-bar" aria-hidden="true"><i></i></div>
   </div>
   <svg class="edge edge--top" aria-hidden="true"><use href="#edge"/></svg>
   <svg class="edge edge--bottom" aria-hidden="true"><use href="#edge"/></svg>
@@ -150,20 +231,70 @@
 <!-- ═════ Форматы ═════ -->
 <section class="section section--ink" id="formats" aria-labelledby="formats-title">
   <div class="container">
-    <div class="section-head formats-head">
-      <div style="display:grid;gap:18px">
-        <p class="eyebrow" data-reveal>Форматы сайтов</p>
-        <h2 id="formats-title" data-reveal><span>Что вы <em>запускаете?</em></span></h2>
+    <div class="shead">
+      <p class="shead-index" data-reveal><span>04</span>Форматы</p>
+      <h2 id="formats-title" data-reveal><span>Что вы <em>запускаете?</em></span></h2>
+      <p class="lead shead-lead" data-reveal>Откройте формат, чтобы увидеть, что в&nbsp;него входит, сколько он стоит и&nbsp;сколько делается.</p>
+    </div>
+<!-- @formats -->
+<div class="fmts" id="fmts">
+    <article class="fmt is-open" data-key="landing">
+      <img class="fmt-img" src="assets/author-landing-625.webp" width="625" height="625" loading="lazy" decoding="async" alt="">
+      <h3 class="fmt-head"><button type="button" id="fmt-btn-landing" aria-expanded="true" aria-controls="fmt-landing"><span class="fmt-num">01</span><span class="fmt-name">Лендинг</span><span class="fmt-price">от 20 000 ₽</span><i class="fmt-plus" aria-hidden="true"></i></button></h3>
+      <div class="fmt-body" id="fmt-landing" role="region" aria-labelledby="fmt-btn-landing">
+        <p class="fmt-title">Одна страница — <em>одно предложение.</em></p>
+        <p class="fmt-text">Для услуги, события или продукта. Страница ведёт посетителя от первого экрана к заявке и не отвлекает лишним.</p>
+        <ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Структура и тексты по вашей информации</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Дизайн под ваш бизнес</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Вёрстка для телефона и компьютера</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Форма заявки в почту или Telegram, домен и Метрика</span></li></ul>
+        <p class="fmt-terms"><b>от 20 000 ₽</b><span>срок от 5 рабочих дней</span></p>
+        <div class="format-actions"><button class="btn btn--primary" type="button" data-contact data-kind="Лендинг">Обсудить лендинг<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="link" href="prices.html">Цены и сроки<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
       </div>
-      <a class="link" href="prices.html" data-reveal>Цены и сроки<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <div class="tabs" id="format-tabs" role="tablist" aria-label="Формат сайта" data-reveal></div>
-    </div>
-    <div class="format" id="format" role="tabpanel" tabindex="0">
-      <figure class="format-art" data-reveal="left">
-        <div class="format-frame"><div class="pics" id="format-pics"></div><figcaption><i id="format-caption"></i><span id="format-count"></span></figcaption></div>
-      </figure>
-      <div class="format-panel" id="format-panel" aria-live="polite" data-reveal="right"></div>
-    </div>
+    </article>
+    <article class="fmt" data-key="company">
+      <img class="fmt-img" src="assets/author-company-625.webp" width="625" height="625" loading="lazy" decoding="async" alt="">
+      <h3 class="fmt-head"><button type="button" id="fmt-btn-company" aria-expanded="false" aria-controls="fmt-company"><span class="fmt-num">02</span><span class="fmt-name">Сайт компании</span><span class="fmt-price">от 20 000 ₽</span><i class="fmt-plus" aria-hidden="true"></i></button></h3>
+      <div class="fmt-body" id="fmt-company" role="region" aria-labelledby="fmt-btn-company">
+        <p class="fmt-title">Несколько страниц — <em>вся компания.</em></p>
+        <p class="fmt-text">Для бизнеса, которому одной страницы мало: услуги, проекты, блог, контакты. Каждому направлению — своё место.</p>
+        <ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Структура разделов и страниц</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Каталог услуг или проектов</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Квиз для сбора заявок по желанию</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Админка, в которой вы сами меняете тексты и фото</span></li></ul>
+        <p class="fmt-terms"><b>от 20 000 ₽</b><span>срок от 10 рабочих дней</span></p>
+        <div class="format-actions"><button class="btn btn--primary" type="button" data-contact data-kind="Сайт компании">Обсудить сайт компании<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="link" href="prices.html">Цены и сроки<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </article>
+    <article class="fmt" data-key="store">
+      <img class="fmt-img" src="assets/author-store-625.webp" width="625" height="625" loading="lazy" decoding="async" alt="">
+      <h3 class="fmt-head"><button type="button" id="fmt-btn-store" aria-expanded="false" aria-controls="fmt-store"><span class="fmt-num">03</span><span class="fmt-name">Магазин</span><span class="fmt-price">от 40 000 ₽</span><i class="fmt-plus" aria-hidden="true"></i></button></h3>
+      <div class="fmt-body" id="fmt-store" role="region" aria-labelledby="fmt-btn-store">
+        <p class="fmt-title">Каталог, корзина — <em>и заказ.</em></p>
+        <p class="fmt-text">Интернет-магазин на WordPress и WooCommerce: от нескольких десятков товаров до оптового каталога с прайсом.</p>
+        <ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Каталог с фильтрами и карточками товаров</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Загрузка товаров из таблицы</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Корзина, оплата и доставка</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Заказ по счёту для оптовых клиентов</span></li></ul>
+        <p class="fmt-terms"><b>от 40 000 ₽</b><span>срок от 3 недель</span></p>
+        <div class="format-actions"><button class="btn btn--primary" type="button" data-contact data-kind="Магазин">Обсудить магазин<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="link" href="prices.html">Цены и сроки<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </article>
+    <article class="fmt" data-key="profile">
+      <img class="fmt-img" src="assets/author-profile-625.webp" width="625" height="625" loading="lazy" decoding="async" alt="">
+      <h3 class="fmt-head"><button type="button" id="fmt-btn-profile" aria-expanded="false" aria-controls="fmt-profile"><span class="fmt-num">04</span><span class="fmt-name">Визитка</span><span class="fmt-price">от 20 000 ₽</span><i class="fmt-plus" aria-hidden="true"></i></button></h3>
+      <div class="fmt-body" id="fmt-profile" role="region" aria-labelledby="fmt-btn-profile">
+        <p class="fmt-title">Коротко о вас — <em>и как связаться.</em></p>
+        <p class="fmt-text">Небольшой сайт специалиста или студии: кто вы, что делаете, примеры работ и удобные контакты.</p>
+        <ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>От одной до трёх страниц</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Портфолио или список услуг</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Контакты и мессенджеры</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Передача всех доступов</span></li></ul>
+        <p class="fmt-terms"><b>от 20 000 ₽</b><span>срок от 10 рабочих дней</span></p>
+        <div class="format-actions"><button class="btn btn--primary" type="button" data-contact data-kind="Сайт-визитка">Обсудить визитку<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="link" href="prices.html">Цены и сроки<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </article>
+    <article class="fmt" data-key="fix">
+      <img class="fmt-img" src="assets/conversation-625.webp" width="625" height="625" loading="lazy" decoding="async" alt="">
+      <h3 class="fmt-head"><button type="button" id="fmt-btn-fix" aria-expanded="false" aria-controls="fmt-fix"><span class="fmt-num">05</span><span class="fmt-name">Доработка</span><span class="fmt-price">от 7 000 ₽</span><i class="fmt-plus" aria-hidden="true"></i></button></h3>
+      <div class="fmt-body" id="fmt-fix" role="region" aria-labelledby="fmt-btn-fix">
+        <p class="fmt-title">Сайт уже есть — <em>сделаю лучше.</em></p>
+        <p class="fmt-text">Берусь за действующие сайты на WordPress, Tilda и 1С-Битрикс: от мелких правок до редизайна.</p>
+        <ul class="checks"><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Правки текстов, цен и блоков</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Исправление вёрстки на телефонах</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Починка форм заявок</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Перенос на другой хостинг, SSL, ускорение</span></li></ul>
+        <p class="fmt-terms"><b>от 7 000 ₽</b><span>срок от 1 рабочего дня</span></p>
+        <div class="format-actions"><button class="btn btn--primary" type="button" data-contact data-kind="Доработка">Обсудить доработку<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="link" href="prices.html">Цены и сроки<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+      </div>
+    </article>
+  </div>
+<!-- /@formats -->
   </div>
 </section>
 
@@ -171,12 +302,12 @@
 <section class="section section--paper" id="faq" aria-labelledby="faq-title">
   <div class="container faq-grid">
     <div class="faq-aside">
-      <p class="eyebrow" data-reveal>Вопросы</p>
+      <p class="shead-index" data-reveal><span>05</span>Вопросы</p>
       <h2 id="faq-title" data-reveal><span>Спрашивают <em>до&nbsp;старта.</em></span></h2>
-      <div class="faq-card" data-reveal><h3>Не нашли ответ?</h3><p>Напишите в&nbsp;Telegram&nbsp;— отвечу лично.</p><a class="btn btn--primary btn--sm" href="https://t.me/bestysad" target="_blank" rel="noopener">Написать в Telegram<svg class="arrow" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+      <div class="faq-card" data-reveal><h3>Не нашли ответ?</h3><p>Напишите в&nbsp;Telegram, отвечу лично.</p><a class="btn btn--primary btn--sm" href="https://t.me/bestysad" target="_blank" rel="noopener">Написать в Telegram<svg class="arrow" aria-hidden="true"><use href="#i-out"/></svg></a></div>
     </div>
     <div class="faq-list" data-reveal>
-      <details open><summary>Сколько стоит сайт и от чего зависит цена?<i aria-hidden="true"></i></summary><div class="faq-answer"><p>От формата и&nbsp;объёма: количества страниц, функций, готовности текстов и&nbsp;фотографий. Точную цену называю после того, как обсудим задачу,&nbsp;— до начала работы.</p><a class="link" href="prices.html">Цены и сроки по форматам<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></details>
+      <details open><summary>Сколько стоит сайт и от чего зависит цена?<i aria-hidden="true"></i></summary><div class="faq-answer"><p>Лендинг и&nbsp;сайт под ключ стоят от&nbsp;20&nbsp;000&nbsp;₽, интернет-магазин от&nbsp;40&nbsp;000&nbsp;₽, доработка от&nbsp;7&nbsp;000&nbsp;₽. Итог зависит от&nbsp;количества страниц, функций и&nbsp;готовности текстов и&nbsp;фотографий. Точную цену называю до&nbsp;начала работы.</p><a class="link" href="prices.html">Цены и сроки по форматам<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></details>
       <details><summary>Как проходит оплата?<i aria-hidden="true"></i></summary><div class="faq-answer"><p>Половина перед стартом, половина&nbsp;— когда сайт готов и&nbsp;вы его приняли. На крупных проектах делю оплату на три части: 40&nbsp;/ 40&nbsp;/ 20.</p></div></details>
       <details><summary>На чём вы делаете сайты?<i aria-hidden="true"></i></summary><div class="faq-answer"><p>Подбираю под задачу. Лендинги и&nbsp;сайты компаний&nbsp;— на WordPress или Tilda, магазины&nbsp;— на WooCommerce, корпоративные проекты&nbsp;— на 1С-Битрикс. Если нужна скорость и&nbsp;нестандартная анимация, верстаю на чистом коде.</p></div></details>
       <details><summary>Смогу ли я сам менять тексты и фотографии?<i aria-hidden="true"></i></summary><div class="faq-answer"><p>Да. Настраиваю админку так, чтобы тексты, цены и&nbsp;фото менялись без программиста, и&nbsp;показываю, как это делать.</p></div></details>
@@ -193,38 +324,45 @@
 <section class="section section--ink contact" id="contact" aria-labelledby="contact-title">
   <div class="container contact-grid">
     <div class="contact-copy">
-      <p class="eyebrow" data-reveal>Контакты</p>
+      <p class="shead-index" data-reveal><span>06</span>Контакты</p>
       <h2 id="contact-title" tabindex="-1" data-reveal><span>Напишите <em>Даниру.</em></span></h2>
-      <p class="lead" data-reveal>Расскажите о&nbsp;задаче&nbsp;— предложу формат и&nbsp;назову цену. Можно через форму, можно сразу в&nbsp;мессенджер.</p>
+      <p class="lead" data-reveal>Оставьте имя и&nbsp;контакт&nbsp;— свяжусь, обсудим задачу, назову цену и&nbsp;срок. Или напишите сразу туда, где вам удобнее.</p>
       <div class="channels" data-reveal>
-        <a class="channel" href="https://t.me/bestysad" target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#i-tg"/></svg></i><div><b>Telegram</b><span>@bestysad</span></div><svg aria-hidden="true"><use href="#i-out"/></svg></a>
-        <a class="channel" href="https://profi.ru/profile/NisimuraDN/" target="_blank" rel="noopener"><i aria-hidden="true">Пр</i><div><b>Профи.ру</b><span>Рейтинг 5,0 · 21 отзыв</span></div><svg aria-hidden="true"><use href="#i-out"/></svg></a>
-        <a class="channel" href="https://www.avito.ru/8216974468" target="_blank" rel="noopener"><i aria-hidden="true">Ав</i><div><b>Авито</b><span>Профиль и объявления</span></div><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="channel" href="https://t.me/bestysad" target="_blank" rel="noopener"><img class="channel-icon" src="assets/brands/telegram.svg" width="44" height="44" alt=""><span><b>Telegram</b><span>@bestysad · отвечаю быстрее всего</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="channel" href="https://profi.ru/profile/NisimuraDN/" target="_blank" rel="noopener"><img class="channel-icon" src="assets/brands/profi.png" width="44" height="44" loading="lazy" alt=""><span><b>Профи.ру</b><span>Рейтинг 5,0 · 21 отзыв</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="channel" href="https://www.avito.ru/8216974468" target="_blank" rel="noopener"><img class="channel-icon" src="assets/brands/avito.png" width="44" height="44" loading="lazy" alt=""><span><b>Авито</b><span>Профиль и объявления</span></span><svg aria-hidden="true"><use href="#i-out"/></svg></a>
       </div>
     </div>
     <div class="letter" data-reveal="right">
       <div class="letter-head"><p>В мастерскую<b>Daniru Hikari</b></p><span class="stamp" aria-hidden="true"><img src="assets/fuji-240.webp" width="240" height="240" loading="lazy" alt=""></span></div>
-      <form id="brief" novalidate>
-        <div style="display:grid;gap:20px">
+      <form id="brief" novalidate data-telegram="https://t.me/bestysad">
+        <div class="brief-fields">
           <div class="ref" id="brief-ref" hidden><span>Ориентир: <b></b></span><button type="button" aria-label="Убрать ориентир из заявки">Убрать</button></div>
-          <fieldset class="field"><legend>Что запускаем?</legend>
+          <div class="field"><label for="brief-name">Как вас зовут</label>
+            <input class="input" id="brief-name" name="name" type="text" maxlength="60" required autocomplete="name" aria-describedby="brief-name-error" placeholder="Имя">
+            <p class="field-error" id="brief-name-error" aria-live="polite"></p></div>
+          <div class="field-pair" role="group" aria-labelledby="brief-contact-label" aria-describedby="brief-contact-hint brief-contact-error">
+            <p class="field-label" id="brief-contact-label">Как с вами связаться</p>
+            <div class="field"><label class="sr-only" for="brief-phone">Телефон</label>
+              <span class="input-wrap"><span class="input-tag" aria-hidden="true">Тел.</span><input class="input" id="brief-phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="+7 (900) 000-00-00"></span></div>
+            <div class="field"><label class="sr-only" for="brief-tg">Telegram</label>
+              <span class="input-wrap"><img class="input-tag input-tag--icon" src="assets/brands/telegram.svg" width="20" height="20" alt=""><input class="input" id="brief-tg" name="telegram" type="text" maxlength="40" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="@username"></span></div>
+            <p class="field-hint" id="brief-contact-hint">Достаточно одного: телефона или Telegram.</p>
+            <p class="field-error" id="brief-contact-error" aria-live="polite"></p>
+          </div>
+          <fieldset class="field"><legend>Что нужно <span>по желанию</span></legend>
             <div class="kinds">
-              <label><input type="radio" name="kind" value="Лендинг" checked><span>Лендинг</span></label>
+              <label><input type="radio" name="kind" value="Лендинг"><span>Лендинг</span></label>
               <label><input type="radio" name="kind" value="Сайт компании"><span>Сайт компании</span></label>
               <label><input type="radio" name="kind" value="Магазин"><span>Магазин</span></label>
               <label><input type="radio" name="kind" value="Сайт-визитка"><span>Визитка</span></label>
               <label><input type="radio" name="kind" value="Доработка"><span>Доработка</span></label>
-              <label><input type="radio" name="kind" value="Пока не знаю"><span>Пока не знаю</span></label>
             </div>
           </fieldset>
-          <div class="field"><label for="brief-task">Расскажите о задаче</label>
-            <textarea class="input" id="brief-task" name="task" rows="4" maxlength="1200" required aria-describedby="brief-task-error" placeholder="Например: магазин керамики. Есть фотографии, нужен каталог с оплатой."></textarea>
-            <p class="field-error" id="brief-task-error" aria-live="polite"></p></div>
-          <div class="field"><label for="brief-reply">Как вам ответить?</label>
-            <input class="input" id="brief-reply" name="reply" type="text" maxlength="150" required aria-describedby="brief-reply-error" placeholder="Telegram, телефон или email" autocapitalize="none" spellcheck="false" autocomplete="off">
-            <p class="field-error" id="brief-reply-error" aria-live="polite"></p></div>
+          <div class="field"><label for="brief-task">Коротко о задаче <span>по желанию</span></label>
+            <textarea class="input" id="brief-task" name="task" rows="2" maxlength="1200" placeholder="Например: магазин керамики, есть фотографии"></textarea></div>
           <button class="btn btn--primary btn--block" type="submit">Отправить заявку<svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <p class="letter-note">Заявку получу я, Даниру. Отвечу на указанный контакт.</p>
+          <p class="letter-note">Заявку получу я, Даниру. Свяжусь по&nbsp;телефону или в&nbsp;Telegram.</p>
         </div>
       </form>
       <div class="letter-done" id="brief-done" tabindex="-1" hidden>
@@ -239,30 +377,21 @@
 </section>
 </main>
 
+<!-- @footer -->
 <footer class="site-footer" data-parallax>
   <div class="container">
     <div class="footer-grid">
       <div class="footer-about"><a class="brand" href="#top" aria-label="Daniru Hikari, в начало"><img src="assets/dh-mark.svg" width="40" height="40" loading="lazy" alt=""><span>DANIRU <b>HIKARI</b></span></a><p>Дизайн и&nbsp;разработка сайтов под&nbsp;ключ. Лендинги, сайты компаний, интернет-магазины, доработка.</p></div>
-      <nav aria-label="Разделы в подвале"><h4>Сайт</h4><ul><li><a href="#works">Работы</a></li><li><a href="#reviews">Отзывы</a></li><li><a href="#process">Как работаю</a></li><li><a href="#formats">Форматы</a></li><li><a href="prices.html">Цены и сроки</a></li><li><a href="#faq">Вопросы</a></li></ul></nav>
+      <nav aria-label="Разделы в подвале"><h4>Сайт</h4><ul><li><a href="works.html">Все кейсы</a></li><li><a href="#reviews">Отзывы</a></li><li><a href="#process">Как работаю</a></li><li><a href="#formats">Форматы</a></li><li><a href="prices.html">Цены и сроки</a></li><li><a href="#faq">Вопросы</a></li></ul></nav>
       <div><h4>Связаться</h4><ul><li><a href="https://t.me/bestysad" target="_blank" rel="noopener">Telegram · @bestysad</a></li><li><a href="https://profi.ru/profile/NisimuraDN/" target="_blank" rel="noopener">Профи.ру</a></li><li><a href="https://www.avito.ru/8216974468" target="_blank" rel="noopener">Авито</a></li><li><a href="#contact" data-contact>Оставить заявку</a></li></ul></div>
     </div>
     <p class="footer-word" aria-hidden="true">DANIRU <em>HIKARI</em></p>
     <div class="footer-base"><span>© 2026 Daniru Hikari</span><span>Сделано в собственной мастерской</span></div>
   </div>
 </footer>
+<!-- /@footer -->
 
-<!-- ═════ Разворот кейса ═════ -->
-<dialog class="case" id="case" aria-labelledby="case-title">
-  <div class="case-media" id="case-media"></div>
-  <div class="case-info">
-    <div class="case-nav"><button type="button" data-case-step="-1" aria-label="Предыдущая работа"><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button><span id="case-count"></span><button type="button" data-case-step="1" aria-label="Следующая работа"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-    <button class="case-close" type="button" aria-label="Закрыть кейс"></button>
-    <div class="case-body" id="case-body"></div>
-    <div class="case-foot" id="case-foot"></div>
-  </div>
-</dialog>
-
-<!-- ═════ Меню ═════ -->
+<!-- @menu -->
 <dialog class="menu" id="menu" aria-label="Меню сайта">
   <div class="menu-bar"><span class="brand"><img src="assets/dh-mark.svg" width="40" height="40" loading="lazy" alt=""><span>DANIRU <b>HIKARI</b></span></span><button class="menu-close" type="button" aria-label="Закрыть меню"></button></div>
   <nav aria-label="Разделы сайта">
@@ -273,7 +402,8 @@
     <a href="prices.html" style="--i:4"><small>05</small>Цены и сроки</a>
     <a href="#contact" style="--i:5"><small>06</small>Контакты</a>
   </nav>
-  <div class="menu-foot"><a class="btn btn--primary" href="#contact">Обсудить проект</a><a class="btn btn--ghost" href="https://t.me/bestysad" target="_blank" rel="noopener">Telegram</a></div>
+  <div class="menu-foot"><a class="btn btn--primary" href="#contact" data-contact>Обсудить проект</a><a class="btn btn--ghost" href="works.html">Все кейсы</a></div>
 </dialog>
+<!-- /@menu -->
 </body>
 </html>

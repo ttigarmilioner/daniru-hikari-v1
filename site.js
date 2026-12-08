@@ -1,26 +1,107 @@
-/* Daniru Hikari — поведение сайта. Данные берутся из data.js (window.HIKARI). */
+/* Daniru Hikari — поведение сайта. Разметка всех страниц уже собрана (build-pages.mjs),
+   здесь только движение и формы: заставка, появление, лента шагов, форматы, фильтр кейсов, заявка. */
 (() => {
 'use strict';
-const D = window.HIKARI || {cases: [], reviews: [], formats: [], cats: []};
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const icon = (id, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} aria-hidden="true"><use href="#${id}"/></svg>`;
-const stars = '<div class="stars" aria-label="Оценка 5 из 5">' + icon('i-star').repeat(5) + '</div>';
+const phase = (v, a, b) => clamp((v - a) / (b - a));
+const DRAFT = 'hikari-brief';
+const readDraft = () => { try { return JSON.parse(sessionStorage.getItem(DRAFT) || '{}') || {}; } catch { return {}; } };
+const writeDraft = patch => { try { sessionStorage.setItem(DRAFT, JSON.stringify({...readDraft(), ...patch})); } catch {} };
 
-/* ── Заставка: один раз за сессию, пропускается любым действием ── */
-if (root.classList.contains('intro-on')) {
-  const end = () => { root.classList.remove('intro-on'); root.style.removeProperty('--intro-delay'); };
-  const timer = setTimeout(end, 1900);
-  const skip = () => { clearTimeout(timer); end(); };
-  addEventListener('pointerdown', skip, {once: true});
-  addEventListener('keydown', skip, {once: true});
-  addEventListener('wheel', skip, {once: true, passive: true});
+/* Старые ссылки вида #work=kardan ведут на страницу кейса */
+const legacy = /^#work=([\w-]+)$/.exec(location.hash);
+if (legacy && $('#works')) { location.replace('works/' + legacy[1] + '.html'); return; }
+
+/* ── Заставка: тушь растекается по бумаге, потом расходится и открывает сайт ── */
+const cover = $('#overture');
+function washRenderer(picture) {
+  const canvas = $('.wash-surface', cover), context = canvas.getContext('2d');
+  if (!context) return null;
+  const mask = document.createElement('canvas'), paint = mask.getContext('2d');
+  const paper = document.createElement('canvas'); paper.width = paper.height = 48;
+  paper.getContext('2d').drawImage(picture, 0, 0, 36, 36, 0, 0, 48, 48);
+  const grain = context.createPattern(paper, 'repeat');
+  let spread, openings, pixels, drawWidth, drawHeight, screenWidth, screenHeight;
+  function prepare() {
+    screenWidth = cover.clientWidth; screenHeight = cover.clientHeight;
+    const scale = Math.min(1.25, 1500 / Math.max(screenWidth, screenHeight));
+    canvas.width = Math.max(1, Math.round(screenWidth * scale));
+    canvas.height = Math.max(1, Math.round(screenHeight * scale));
+    mask.width = Math.max(2, Math.round(canvas.width * .34)); mask.height = Math.max(2, Math.round(canvas.height * .34));
+    drawWidth = Math.max(canvas.width, Math.min(canvas.height * picture.naturalWidth / picture.naturalHeight, canvas.width * 1.18));
+    drawHeight = Math.max(canvas.height, drawWidth * picture.naturalHeight / picture.naturalWidth);
+    pixels = paint.createImageData(mask.width, mask.height);
+    spread = new Float32Array(mask.width * mask.height); openings = new Float32Array(spread.length);
+    /* каждая капля смачивает волокна бумаги в своё время */
+    const drops = [[.19, .35, 0], [.47, .49, .12], [.77, .84, .14], [.79, .18, .19], [.08, .7, .22], [.89, .56, .24]];
+    const aspect = Math.min(1.6, Math.max(.75, canvas.width / canvas.height));
+    let lastSpread = 0, lastOpening = 0;
+    for (let y = 0; y < mask.height; y++) for (let x = 0; x < mask.width; x++) {
+      const u = x / (mask.width - 1), v = y / (mask.height - 1), i = y * mask.width + x;
+      const ripple = .026 * Math.sin(u * 23 + Math.sin(v * 15) * 2.3) + .019 * Math.cos(v * 32 + u * 19)
+        + .009 * Math.sin(u * 83 - v * 69) + .004 * Math.cos(v * 201 + u * 178);
+      let arrival = 2;
+      for (const [cx, cy, delay] of drops) arrival = Math.min(arrival, delay + Math.hypot((u - cx) * aspect, v - cy));
+      spread[i] = Math.max(.012, arrival + ripple);
+      openings[i] = Math.max(.015, Math.min(Math.hypot((u - .49) * aspect, v - .51),
+        .13 + Math.hypot((u - .35) * aspect, v - .67), .19 + Math.hypot((u - .68) * aspect, v - .35)) + ripple * 1.65);
+      lastSpread = Math.max(lastSpread, spread[i]); lastOpening = Math.max(lastOpening, openings[i]);
+    }
+    for (let i = 0; i < spread.length; i++) { spread[i] /= lastSpread; openings[i] /= lastOpening; }
+  }
+  return function draw(progress, revealing) {
+    if (screenWidth !== cover.clientWidth || screenHeight !== cover.clientHeight) prepare();
+    const w = canvas.width, h = canvas.height;
+    context.clearRect(0, 0, w, h);
+    context.drawImage(picture, (w - drawWidth) / 2, (h - drawHeight) / 2, drawWidth, drawHeight);
+    const field = revealing ? openings : spread;
+    for (let i = 0; i < field.length; i++) pixels.data[4 * i + 3] = 255 * clamp((progress * 1.045 - field[i]) / .041);
+    paint.putImageData(pixels, 0, 0);
+    context.globalCompositeOperation = revealing ? 'destination-out' : 'destination-in';
+    context.drawImage(mask, 0, 0, w, h);
+    if (!revealing) { context.globalCompositeOperation = 'destination-over'; context.fillStyle = grain; context.fillRect(0, 0, w, h); }
+    context.globalCompositeOperation = 'source-over';
+  };
 }
+async function playOverture() {
+  if (!cover || !cover.open) return;
+  cover.addEventListener('close', () => root.classList.remove('intro-on'), {once: true});
+  const source = $('.wash-source', cover), mark = $('.overture-mark', cover), skip = $('.overture-skip', cover);
+  let ready = false;
+  const heroAssets = $$('.overture-mark img, .brand img, .hero-guide img, .hero-sheet img');
+  Promise.allSettled([...heroAssets.map(img => img.decode()), document.fonts && document.fonts.ready]).then(() => { ready = true; });
+  setTimeout(() => { ready = true; }, 3500); /* медленная сеть не держит заставку дольше */
+  try { await source.decode(); } catch { cover.close(); return; }
+  if (!cover.open) return;
+  const draw = washRenderer(source);
+  if (!draw) { cover.close(); return; }
+  const compact = matchMedia('(max-width: 740px)').matches;
+  const inkDuration = compact ? 490 : 940, releaseDuration = compact ? 360 : 740;
+  const start = performance.now(); let exitStart = null, frame = 0, wasHeld = false;
+  function tick(now) {
+    if (!cover.open) return;
+    if (reduced.matches) { cover.close(); return; }
+    const age = now - start;
+    if (exitStart === null && ready && age >= (compact ? 570 : 1200)) exitStart = now;
+    const release = exitStart === null ? 0 : clamp((now - exitStart) / releaseDuration);
+    const uptake = clamp(age / inkDuration);
+    if (!wasHeld || release > 0) draw(release > 0 ? phase(release, 0, 1) : 1 - (1 - uptake) ** 1.65, release > 0);
+    wasHeld = uptake === 1;
+    mark.style.opacity = phase(age, compact ? 140 : 320, compact ? 390 : 690) * (1 - phase(release, 0, .3));
+    skip.style.opacity = 1 - phase(release, .2, .76);
+    cover.classList.add('painting');
+    if (release === 1) { cover.close(); return; }
+    frame = requestAnimationFrame(tick);
+  }
+  cover.addEventListener('close', () => cancelAnimationFrame(frame), {once: true});
+  tick(start);
+}
+playOverture();
 
 /* ── Появление при прокрутке ── */
 const revealer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
@@ -42,8 +123,8 @@ function watch(scope = document) {
 
 /* ── Счётчики ── */
 function countUp(el) {
-  const target = parseFloat(el.dataset.count), decimals = (el.dataset.count.split('.')[1] || '').length;
-  const format = v => v.toFixed(decimals).replace('.', ',');
+  const target = parseFloat(el.dataset.count), decimals = (el.dataset.count.split('.')[1] || '').length, suffix = el.dataset.suffix || '';
+  const format = v => v.toFixed(decimals).replace('.', ',') + suffix;
   if (reduced.matches) { el.textContent = format(target); return; }
   const start = performance.now(), time = 1400;
   const tick = now => {
@@ -60,8 +141,41 @@ if ('IntersectionObserver' in window) {
   $$('[data-count]').forEach(el => counter.observe(el));
 }
 
+/* ── Лента шагов: на широком экране закреплена, страница едет вниз — шаги вбок ── */
+const proc = $('#process'), rail = $('#rail');
+const pinQuery = matchMedia('(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+let railDist = 0;
+function measureRail() {
+  if (!proc) return;
+  const on = pinQuery.matches;
+  proc.classList.toggle('is-pinned', on);
+  if (!on) { rail.style.removeProperty('--rail-x'); return; }
+  const last = rail.lastElementChild, pad = parseFloat(getComputedStyle(rail).paddingRight) || 0;
+  railDist = Math.max(0, Math.round(last.offsetLeft + last.offsetWidth + pad - root.clientWidth));
+  proc.style.setProperty('--rail-dist', railDist);
+}
+function moveRail(vh) {
+  if (!proc || !proc.classList.contains('is-pinned')) return;
+  const box = proc.getBoundingClientRect(), travel = proc.offsetHeight - vh, hold = Math.max(0, travel - railDist) / 2;
+  const p = railDist ? clamp((-box.top - hold) / railDist) : 0;
+  rail.style.setProperty('--rail-x', (p * railDist).toFixed(1));
+  proc.style.setProperty('--rail-p', p.toFixed(4));
+}
+if (proc) {
+  measureRail();
+  pinQuery.addEventListener('change', measureRail);
+  let railTimer; addEventListener('resize', () => { clearTimeout(railTimer); railTimer = setTimeout(measureRail, 150); }, {passive: true});
+  if (document.fonts) document.fonts.ready.then(measureRail);
+  if ('IntersectionObserver' in window) {
+    const stepper = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-on'); stepper.unobserve(entry.target); }
+    }, {threshold: .55});
+    $$('.pstep', rail).forEach(step => stepper.observe(step));
+  } else $$('.pstep', rail).forEach(step => step.classList.add('is-on'));
+}
+
 /* ── Шапка, полоса прогресса, параллакс ── */
-const header = $('.site-header'), hero = $('.hero'), steps = $('#steps');
+const header = $('.site-header'), hero = $('.hero');
 const parallax = $$('[data-parallax]');
 let lastY = scrollY, ticking = false;
 function onFrame() {
@@ -74,13 +188,7 @@ function onFrame() {
   lastY = y;
   root.style.setProperty('--scroll', clamp(y / Math.max(1, root.scrollHeight - vh)).toFixed(4));
   if (hero && y < hero.offsetHeight) hero.style.setProperty('--hero-p', clamp(y / hero.offsetHeight).toFixed(3));
-  if (steps) {
-    const box = steps.getBoundingClientRect(), line = vh * .62;
-    if (box.top < vh && box.bottom > 0) {
-      steps.style.setProperty('--progress', clamp((line - box.top - 28) / Math.max(1, box.height - 56)).toFixed(3));
-      for (const step of steps.children) step.classList.toggle('is-on', step.getBoundingClientRect().top + 28 < line);
-    }
-  }
+  moveRail(vh);
   if (!reduced.matches) for (const el of parallax) {
     const box = el.getBoundingClientRect();
     if (box.bottom < 0 || box.top > vh) continue;
@@ -92,7 +200,7 @@ addEventListener('scroll', requestFrame, {passive: true});
 addEventListener('resize', requestFrame, {passive: true});
 onFrame();
 
-/* ── Активный раздел в меню ── */
+/* ── Активный раздел в меню (главная) ── */
 const navLinks = $$('.site-nav a[href^="#"]');
 if ('IntersectionObserver' in window && navLinks.length) {
   const spy = new IntersectionObserver(entries => {
@@ -117,13 +225,6 @@ document.addEventListener('click', e => {
   scrollTo({top: 0, behavior: reduced.matches ? 'auto' : 'smooth'});
   history.replaceState(null, '', location.pathname + location.search);
 });
-
-/* Переход между состояниями: прерванный переход — не ошибка */
-function morph(change) {
-  if (!document.startViewTransition || reduced.matches) return change();
-  const t = document.startViewTransition(change);
-  for (const p of [t.ready, t.finished, t.updateCallbackDone]) p.catch(() => {});
-}
 
 /* ── Мобильное меню ── */
 const menu = $('#menu'), burger = $('.burger');
@@ -224,230 +325,158 @@ if (hero) {
   }
 }
 
-/* ── Работы ── */
-const grid = $('#works-grid'), filters = $('#filters');
-let cat = 'all';
-const caseByKey = key => D.cases.find(c => c.key === key);
-const reviewOf = c => c.review && D.reviews.find(r => r[0] === c.review);
-/* в однофайловой выгрузке (export-site.mjs) картинки подменяются встроенными */
-const file = path => window.HIKARI_FILES?.[path] || path;
-const shots = c => c.cover ? {full: file(c.cover), small: file(c.coverSmall)} : {full: file(`assets/cases/${c.key}.webp`), small: file(`assets/cases/${c.key}-640.webp`)};
-const phoneShot = c => file(`assets/cases/${c.key}-m.webp`);
-function firstSentence(text) { const cut = text.split(/(?<=[.!?…])\s/)[0]; return cut.length > 120 ? cut.slice(0, 117).trimEnd() + '…' : cut; }
-function workHTML(c) {
-  const img = shots(c), review = reviewOf(c);
-  const picture = c.cover
-    ? `<span class="work-cover"><img src="${img.small}" srcset="${img.small} 800w, ${img.full} 1536w" sizes="(max-width: 767px) 92vw, 50vw" width="1536" height="1024" loading="lazy" decoding="async" alt=""></span>`
-    : `<span class="browser"><span class="browser-bar"><i></i><i></i><i></i><span>${esc(c.host)}</span></span><span class="browser-view"><img src="${img.small}" srcset="${img.small} 640w, ${img.full} 1280w" sizes="(max-width: 767px) 86vw, 46vw" width="1280" height="${c.shotHeight || 2600}" loading="lazy" decoding="async" alt=""></span></span><span class="phone"><img src="${phoneShot(c)}" width="360" height="779" loading="lazy" decoding="async" alt=""></span>`;
-  return `<article class="work" data-key="${c.key}" data-cat="${c.cat}" data-reveal style="--tone:${c.tone};view-transition-name:work-${c.key}">
-    <button class="work-shot" type="button" data-open="${c.key}" aria-label="Открыть кейс «${esc(c.title)}»">${picture}<span class="work-zoom">${icon('i-eye')}Смотреть кейс</span></button>
-    <div class="work-body">
-      <p class="work-meta"><b>${esc(c.type)}</b><span>${esc(c.year)}</span></p>
-      <h3><button type="button" data-open="${c.key}">${esc(c.title)}</button></h3>
-      <p>${esc(c.summary)}</p>
-      ${review ? `<p class="work-quote">${esc(firstSentence(review[3]))}</p>` : ''}
-      <ul class="tags">${c.stack.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <div class="work-actions"><button class="link" type="button" data-open="${c.key}">Смотреть кейс${icon('i-arrow')}</button>${c.url ? `<a class="link" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.host)}${icon('i-out')}</a>` : ''}</div>
-    </div></article>`;
+/* ── Скриншоты сайтов «прокручиваются» при наведении: время зависит от высоты ── */
+for (const img of $$('.browser-view img')) {
+  const set = () => img.closest('.show, .card')?.style.setProperty('--scroll-time', clamp(img.naturalHeight / img.naturalWidth * 3, 2, 7).toFixed(1));
+  if (img.complete && img.naturalWidth) set(); else img.addEventListener('load', set, {once: true});
 }
-function layoutWorks() {
-  let first = true;
-  for (const el of $$('.work', grid)) {
-    const on = cat === 'all' || el.dataset.cat === cat;
-    el.classList.toggle('is-out', !on);
-    el.classList.toggle('work--wide', on && first);
-    if (on) { first = false; el.classList.add('is-in'); }
+
+/* ── Форматы: одна полоса раскрыта; на узком экране — аккордеон ── */
+const fmts = $('#fmts');
+if (fmts) {
+  const items = $$('.fmt', fmts), narrow = matchMedia('(max-width: 1180px)');
+  const buttonOf = item => $('.fmt-head button', item);
+  function setOpen(item, open) {
+    item.classList.toggle('is-open', open);
+    buttonOf(item).setAttribute('aria-expanded', String(open));
   }
-  for (const chip of $$('.chip', filters)) chip.setAttribute('aria-pressed', String(chip.dataset.cat === cat));
+  fmts.addEventListener('click', e => {
+    const button = e.target.closest('.fmt-head button');
+    if (!button) return;
+    const item = button.closest('.fmt'), wasOpen = item.classList.contains('is-open');
+    if (wasOpen && !narrow.matches) return;
+    items.forEach(other => setOpen(other, other === item && !wasOpen));
+    if (narrow.matches && !wasOpen) setTimeout(() => {
+      const top = item.getBoundingClientRect().top;
+      if (top < 70) scrollBy({top: top - 80, behavior: reduced.matches ? 'auto' : 'smooth'});
+    }, 30);
+  });
+  fmts.addEventListener('keydown', e => {
+    const index = items.findIndex(item => buttonOf(item) === document.activeElement);
+    if (index < 0 || !['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (index + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    buttonOf(items[next]).focus();
+    if (!narrow.matches) items.forEach(other => setOpen(other, other === items[next]));
+  });
+  /* после перехода на широкий экран всегда что-то раскрыто */
+  narrow.addEventListener('change', () => { if (!narrow.matches && !items.some(i => i.classList.contains('is-open'))) setOpen(items[0], true); });
 }
-if (grid) {
-  grid.innerHTML = D.cases.map(workHTML).join('');
-  filters.innerHTML = D.cats.map(([key, name]) => {
-    const count = key === 'all' ? D.cases.length : D.cases.filter(c => c.cat === key).length;
-    return count ? `<button class="chip" type="button" data-cat="${key}" aria-pressed="${key === cat}">${esc(name)}<sup>${count}</sup></button>` : '';
-  }).join('');
-  let first = true;
-  for (const el of $$('.work', grid)) { el.classList.toggle('work--wide', first); first = false; }
+
+/* ── Страница кейсов: фильтр по типу ── */
+const cards = $('#cards'), filters = $('#filters');
+if (cards && filters) {
+  let cat = 'all';
+  function layout() {
+    let n = 0;
+    for (const card of $$('.card', cards)) {
+      const on = cat === 'all' || card.dataset.cat === cat;
+      card.classList.toggle('is-out', !on);
+      card.classList.remove('is-enter');
+      if (!on) continue;
+      card.dataset.pos = n % 4;
+      card.style.setProperty('--n', n);
+      card.classList.add('is-in');
+      void card.offsetWidth; card.classList.add('is-enter');
+      n++;
+    }
+    for (const chip of $$('.chip', filters)) chip.setAttribute('aria-pressed', String(chip.dataset.cat === cat));
+  }
   filters.addEventListener('click', e => {
     const chip = e.target.closest('.chip');
     if (!chip || chip.dataset.cat === cat) return;
     cat = chip.dataset.cat;
-    morph(layoutWorks);
+    layout();
+    history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat);
   });
-  /* время «прокрутки» скриншота при наведении зависит от его высоты */
-  for (const img of $$('.browser-view img', grid)) {
-    const set = () => img.closest('.work').style.setProperty('--scroll-time', clamp(img.naturalHeight / img.naturalWidth * 3, 2, 7).toFixed(1));
-    if (img.complete && img.naturalWidth) set(); else img.addEventListener('load', set, {once: true});
-  }
-}
-
-/* ── Разворот кейса ── */
-const dlg = $('#case');
-let current = null;
-const listed = () => D.cases.filter(c => cat === 'all' || c.cat === cat);
-function renderCase(c) {
-  const media = $('#case-media'), img = shots(c), review = reviewOf(c);
-  media.className = 'case-media';
-  media.style.setProperty('--tone', c.tone);
-  media.innerHTML = c.cover
-    ? `<div class="browser"><div class="case-scroll" tabindex="0" aria-label="Изображения концепта"><img src="${img.full}" width="1536" height="1024" alt="${esc(c.title)}: макет на ноутбуке и телефоне">${c.gallery ? `<div class="case-gallery">${c.gallery.map(src => `<img src="${file(src)}" loading="lazy" alt="">`).join('')}</div>` : ''}</div></div>`
-    : `<div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>${esc(c.host)}</span></div><div class="case-scroll" tabindex="0" aria-label="Скриншот сайта ${esc(c.title)}, прокручивается"><img src="${img.full}" width="1280" height="${c.shotHeight || 2600}" alt="Главная страница сайта ${esc(c.title)}"></div></div><div class="phone"><img src="${phoneShot(c)}" width="360" height="779" alt="${esc(c.title)} на телефоне"></div><span class="case-hint">${icon('i-arrow')}Прокрутите экран сайта</span>`;
-  const scroller = $('.case-scroll', media);
-  scroller.addEventListener('scroll', () => media.classList.toggle('is-scrolled', scroller.scrollTop > 24), {passive: true});
-  $('#case-body').innerHTML = `
-    <p class="work-meta"><b>${esc(c.type)}</b><span>${esc(c.year)}</span></p>
-    <h2 id="case-title">${esc(c.title)}</h2>
-    <p class="lead">${esc(c.summary)}</p>
-    <dl class="case-facts"><div><dt>Задача</dt><dd>${esc(c.task)}</dd></div><div><dt>Решение</dt><dd>${esc(c.did)}</dd></div><div><dt>Итог</dt><dd>${esc(c.result)}</dd></div></dl>
-    <ul class="tags">${c.stack.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-    ${review ? `<div class="case-review">${stars}<blockquote>${esc(review[3])}</blockquote><footer><b>${esc(review[0])}</b><span>${esc(review[1])} · отзыв на Профи.ру</span></footer></div>` : ''}`;
-  $('#case-foot').innerHTML = `${c.url ? `<a class="btn btn--ghost" href="${esc(c.url)}" target="_blank" rel="noopener">Открыть сайт${icon('i-out')}</a>` : ''}<button class="btn btn--primary" type="button" data-contact data-kind="${esc(c.kind || '')}" data-ref="${esc(c.title)}">Обсудить похожий сайт</button>`;
-  const list = listed(), index = list.indexOf(c);
-  $('#case-count').textContent = index > -1 ? `${index + 1} / ${list.length}` : '';
-  $('#case-body').scrollTop = 0;
-}
-function openCase(key) {
-  const c = caseByKey(key);
-  if (!c || !dlg) return;
-  if (cat !== 'all' && c.cat !== cat) { cat = 'all'; layoutWorks(); }
-  current = c;
-  renderCase(c);
-  if (!dlg.open) dlg.showModal();
-  if (location.hash !== '#work=' + key) history.replaceState(null, '', '#work=' + key);
-}
-function closeCase() {
-  if (!dlg.open || dlg.classList.contains('is-closing')) return;
-  dlg.classList.add('is-closing');
-  setTimeout(() => { dlg.classList.remove('is-closing'); dlg.close(); }, reduced.matches ? 0 : 210);
-}
-function stepCase(dir) {
-  const list = listed(), index = list.indexOf(current);
-  if (index < 0) return;
-  const next = list[(index + dir + list.length) % list.length];
-  const swap = () => { current = next; renderCase(next); history.replaceState(null, '', '#work=' + next.key); };
-  morph(swap);
-}
-if (dlg) {
-  dlg.addEventListener('cancel', e => { e.preventDefault(); closeCase(); });
-  dlg.addEventListener('close', () => { if (location.hash.startsWith('#work=')) history.replaceState(null, '', location.pathname + location.search); });
-  dlg.addEventListener('click', e => {
-    if (e.target === dlg || e.target.closest('.case-close')) closeCase();
-    const step = e.target.closest('[data-case-step]');
-    if (step) stepCase(+step.dataset.caseStep);
-  });
-  dlg.addEventListener('keydown', e => {
-    if (e.target.closest('.case-scroll')) return;
-    if (e.key === 'ArrowRight') stepCase(1);
-    if (e.key === 'ArrowLeft') stepCase(-1);
-  });
-  document.addEventListener('click', e => { const opener = e.target.closest('[data-open]'); if (opener) openCase(opener.dataset.open); });
-  const fromHash = () => { const m = /^#work=([\w-]+)$/.exec(location.hash); if (m) openCase(m[1]); };
-  addEventListener('hashchange', fromHash);
-  fromHash();
-}
-
-/* ── Отзывы ── */
-const notes = $('#notes'), notesMore = $('#notes-more'), FIRST = 6;
-if (notes) {
-  notes.innerHTML = D.reviews.map(([name, date, service, text, cost, reply], i) => {
-    const linked = D.cases.find(c => c.review === name);
-    const extra = (cost ? `<span>Стоимость работ: ${esc(cost)}</span>` : '') + (linked ? `<button type="button" data-open="${linked.key}">Кейс: ${esc(linked.title)}${icon('i-arrow')}</button>` : '');
-    return `<article class="note${i === 0 ? ' note--lead' : ''}" data-reveal${i >= FIRST ? ' hidden' : ''}>${stars}
-      <p class="note-text">${esc(text)}</p>
-      ${reply ? `<div class="note-reply"><b>Ответ Даниру</b>${esc(reply)}</div>` : ''}
-      ${extra ? `<div class="note-extra">${extra}</div>` : ''}
-      <footer><span class="note-avatar" aria-hidden="true">${esc(name[0].toUpperCase())}</span><span class="note-name">${esc(name)}</span><span class="note-meta">${esc(date)} · ${esc(service)}</span></footer></article>`;
-  }).join('');
-  const total = D.reviews.length;
-  if (total <= FIRST) notesMore.hidden = true;
-  notesMore.textContent = `Показать все ${total} отзыв${total % 10 === 1 && total % 100 !== 11 ? '' : total % 10 > 1 && total % 10 < 5 && (total % 100 < 10 || total % 100 > 20) ? 'а' : 'ов'}`;
-  const label = notesMore.textContent;
-  notesMore.addEventListener('click', () => {
-    const open = notesMore.getAttribute('aria-expanded') !== 'true';
-    $$('.note', notes).forEach((note, i) => { if (i >= FIRST) note.hidden = !open; });
-    notesMore.setAttribute('aria-expanded', String(open));
-    notesMore.textContent = open ? 'Свернуть' : label;
-    if (open) watch(notes); else $('#reviews').scrollIntoView();
-  });
-}
-
-/* ── Форматы ── */
-const tabs = $('#format-tabs');
-if (tabs && D.formats.length) {
-  const pics = $('#format-pics'), panel = $('#format-panel'), caption = $('#format-caption'), count = $('#format-count');
-  tabs.innerHTML = D.formats.map((f, i) => `<button class="chip" type="button" role="tab" id="format-tab-${f.key}" aria-controls="format" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${esc(f.name)}</button>`).join('');
-  pics.innerHTML = D.formats.map((f, i) => `<img src="${file(`assets/${f.img}-625.webp`)}" width="625" height="625" loading="lazy" decoding="async" alt=""${i ? '' : ' class="is-on"'}>`).join('');
-  const buttons = $$('[role="tab"]', tabs), images = $$('img', pics);
-  function select(index, focus) {
-    const f = D.formats[index];
-    buttons.forEach((b, i) => { b.setAttribute('aria-selected', String(i === index)); b.tabIndex = i === index ? 0 : -1; });
-    images.forEach((img, i) => img.classList.toggle('is-on', i === index));
-    caption.textContent = f.caption;
-    count.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(D.formats.length).padStart(2, '0');
-    $('#format').setAttribute('aria-labelledby', 'format-tab-' + f.key);
-    panel.classList.remove('is-swap');
-    panel.innerHTML = `<h3 style="--i:0">${f.title}</h3><p class="lead" style="--i:1">${esc(f.text)}</p>
-      <ul class="checks" style="--i:2">${f.items.map(item => `<li>${icon('i-check')}<span>${esc(item)}</span></li>`).join('')}</ul>
-      <div class="format-actions" style="--i:3"><button class="btn btn--primary" type="button" data-contact data-kind="${esc(f.kind)}">${esc(f.cta)}${icon('i-arrow', 'arrow')}</button><a class="link" href="prices.html">Цены и сроки${icon('i-arrow')}</a></div>`;
-    void panel.offsetWidth; panel.classList.add('is-swap');
-    if (focus) buttons[index].focus();
-  }
-  tabs.addEventListener('click', e => { const b = e.target.closest('[role="tab"]'); if (b) select(buttons.indexOf(b)); });
-  tabs.addEventListener('keydown', e => {
-    const i = buttons.indexOf(document.activeElement);
-    if (i < 0) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select((i + 1) % buttons.length, true); }
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select((i - 1 + buttons.length) % buttons.length, true); }
-  });
-  select(0);
-  panel.classList.remove('is-swap');
+  const start = location.hash.slice(1);
+  if (start && $(`.chip[data-cat="${CSS.escape(start)}"]`, filters)) { cat = start; layout(); }
 }
 
 /* ── Форма заявки ── */
 const form = $('#brief');
+/* 10 цифр номера без кода страны: «+7», «7» или «8» в начале — это код */
+function phoneDigits(v) {
+  v = v.trim();
+  const d = v.replace(/\D/g, '');
+  return (v.startsWith('+7') || /^[78]/.test(d) && (v.startsWith('8') || v.startsWith('7') || d.length > 10) ? d.slice(1) : d).slice(0, 10);
+}
+function formatPhone(v, final = false) {
+  const d = phoneDigits(v);
+  if (!d) return !final && /\d/.test(v) ? '+7 (' : '';
+  let out = '+7 (' + d.slice(0, 3);
+  if (d.length >= 3) out += ') ' + d.slice(3, 6);
+  if (d.length >= 6) out += '-' + d.slice(6, 8);
+  if (d.length >= 8) out += '-' + d.slice(8, 10);
+  return out;
+}
+const tgName = v => v.trim().replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i, '').replace(/^@/, '');
 if (form) {
   const done = $('#brief-done'), ref = $('#brief-ref'), status = $('#done-status');
-  const fields = {task: $('#brief-task'), reply: $('#brief-reply')};
-  const rules = {
-    task: v => v.trim().length < 5 ? 'Опишите в двух словах, какой сайт нужен.' : '',
-    reply: v => v.trim().length < 3 ? 'Укажите Telegram, телефон или email для ответа.' : ''
-  };
-  const DRAFT = 'hikari-brief';
+  const name = $('#brief-name'), phone = $('#brief-phone'), tg = $('#brief-tg'), task = $('#brief-task');
+  const telegram = form.dataset.telegram;
   let reference = '';
+  const kind = () => form.elements.kind.value;
   const setReference = title => { reference = title || ''; ref.hidden = !reference; $('b', ref).textContent = reference ? '«' + reference + '»' : ''; };
-  $('button', ref).addEventListener('click', () => setReference(''));
-  function validate(name) {
-    const field = fields[name], message = rules[name](field.value);
-    field.setAttribute('aria-invalid', String(!!message));
-    $('#' + field.id + '-error').textContent = message;
+  $('button', ref).addEventListener('click', () => { setReference(''); writeDraft({ref: ''}); });
+
+  function checkName() {
+    const message = name.value.trim().length < 2 ? 'Напишите, как к вам обращаться.' : '';
+    name.setAttribute('aria-invalid', String(!!message));
+    $('#brief-name-error').textContent = message;
     return !message;
   }
-  for (const name in fields) {
-    fields[name].addEventListener('blur', () => { if (fields[name].value) validate(name); });
-    fields[name].addEventListener('input', () => { if (fields[name].getAttribute('aria-invalid') === 'true') validate(name); saveDraft(); });
+  function checkContact() {
+    const p = phone.value.trim(), t = tgName(tg.value);
+    const phoneBad = p && phoneDigits(p).length !== 10, tgBad = t && !/^[A-Za-z0-9_]{5,32}$/.test(t);
+    let message = '';
+    if (!p && !t) message = 'Оставьте телефон или Telegram — по нему я свяжусь.';
+    else if (phoneBad) message = 'Проверьте номер: после +7 нужно 10 цифр.';
+    else if (tgBad) message = 'Ник в Telegram — от 5 символов: латиница, цифры и «_».';
+    phone.setAttribute('aria-invalid', String(!p && !t || !!phoneBad));
+    tg.setAttribute('aria-invalid', String(!p && !t || !!tgBad));
+    $('#brief-contact-error').textContent = message;
+    return !message;
   }
-  const saveDraft = () => { try { sessionStorage.setItem(DRAFT, JSON.stringify({task: fields.task.value, reply: fields.reply.value, kind: form.elements.kind.value})); } catch {} };
-  form.addEventListener('change', saveDraft);
-  try {
-    const draft = JSON.parse(sessionStorage.getItem(DRAFT) || 'null');
-    if (draft) { fields.task.value = draft.task || ''; fields.reply.value = draft.reply || ''; if (draft.kind) form.elements.kind.value = draft.kind; }
-  } catch {}
+  phone.addEventListener('input', e => {
+    if (e.inputType && e.inputType.startsWith('delete')) return;
+    phone.value = formatPhone(phone.value);
+  });
+  phone.addEventListener('blur', () => { if (phone.value) phone.value = formatPhone(phone.value, true); if (phone.value || tg.value) checkContact(); });
+  tg.addEventListener('blur', () => { const t = tgName(tg.value); tg.value = t ? '@' + t : ''; if (phone.value || tg.value) checkContact(); });
+  name.addEventListener('blur', () => { if (name.value) checkName(); });
+  for (const field of [name, phone, tg, task]) field.addEventListener('input', () => {
+    if (field === name && name.getAttribute('aria-invalid') === 'true') checkName();
+    if ((field === phone || field === tg) && $('#brief-contact-error').textContent) checkContact();
+    save();
+  });
+  const save = () => writeDraft({name: name.value, phone: phone.value, tg: tg.value, task: task.value, kind: kind(), ref: reference});
+  form.addEventListener('change', save);
+  const draft = readDraft();
+  name.value = draft.name || ''; phone.value = draft.phone || ''; tg.value = draft.tg || ''; task.value = draft.task || '';
+  if (draft.kind) { const radio = $$('input[name="kind"]', form).find(r => r.value === draft.kind); if (radio) radio.checked = true; }
+  if (draft.ref) setReference(draft.ref);
 
-  const message = () => ['Здравствуйте! Хочу обсудить сайт.', 'Формат: ' + form.elements.kind.value, reference && 'Ориентир из портфолио: «' + reference + '»', 'Задача: ' + fields.task.value.trim(), 'Контакт для ответа: ' + fields.reply.value.trim()].filter(Boolean).join('\n');
+  const contacts = () => [phone.value.trim() && 'тел. ' + phone.value.trim(), tgName(tg.value) && 'Telegram @' + tgName(tg.value)].filter(Boolean);
+  const message = () => ['Здравствуйте! Хочу обсудить сайт.', 'Имя: ' + name.value.trim(),
+    phone.value.trim() && 'Телефон: ' + phone.value.trim(), tgName(tg.value) && 'Telegram: @' + tgName(tg.value),
+    kind() && 'Формат: ' + kind(), reference && 'Ориентир из портфолио: «' + reference + '»', task.value.trim() && 'Задача: ' + task.value.trim()].filter(Boolean).join('\n');
   async function deliver() {
     if (!/^https?:$/.test(location.protocol)) return false;
     /* на статическом хостинге принимать заявки некому: сразу показываем путь через Telegram */
     if (location.hostname.endsWith('.github.io')) return false;
     try {
+      const reply = (name.value.trim() + '; ' + contacts().join('; ')).slice(0, 150);
       const response = await fetch('/api/requests', {method: 'POST', headers: {'Content-Type': 'application/json'}, signal: AbortSignal.timeout(7000),
-        body: JSON.stringify({id: crypto.randomUUID(), kind: form.elements.kind.value, task: fields.task.value.trim(), reply: fields.reply.value.trim(), reference})});
+        body: JSON.stringify({id: crypto.randomUUID(), kind: kind() || 'Пока не знаю', task: task.value.trim() || 'Без комментария', reply, reference})});
       return response.status === 201;
     } catch { return false; }
   }
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const bad = Object.keys(fields).filter(name => !validate(name));
-    if (bad.length) { fields[bad[0]].focus(); return; }
+    const okName = checkName(), okContact = checkContact();
+    if (!okName) { name.focus(); return; }
+    if (!okContact) { (phone.value || !tg.value ? phone : tg).focus(); return; }
     const button = $('[type="submit"]', form), text = message();
     button.disabled = true;
     const delivered = await deliver();
@@ -455,10 +484,10 @@ if (form) {
     status.textContent = '';
     $('#done-title').textContent = delivered ? 'Заявка принята' : 'Остался один шаг';
     $('#done-text').textContent = delivered
-      ? 'Спасибо за рассказ о проекте. Отвечу на указанный контакт: ' + fields.reply.value.trim() + '.'
-      : 'Текст заявки готов. Откройте Telegram — сообщение уже будет в поле ввода, останется нажать «Отправить».';
+      ? `Спасибо, ${name.value.trim()}! Свяжусь с вами: ${contacts().join(', ')}.`
+      : 'Заявка собрана. Откройте Telegram — текст уже будет в поле ввода, останется нажать «Отправить». Если Telegram нет, скопируйте текст и пришлите на Профи.ру.';
     $('#done-message').textContent = text; $('#done-message').hidden = delivered;
-    $('#done-tg').href = D.telegram + '?text=' + encodeURIComponent(text); $('#done-tg').hidden = delivered;
+    $('#done-tg').href = telegram + '?text=' + encodeURIComponent(text); $('#done-tg').hidden = delivered;
     $('#done-copy').hidden = delivered;
     form.hidden = true; done.hidden = false; done.focus({preventScroll: true});
     if (delivered) { try { sessionStorage.removeItem(DRAFT); } catch {} form.reset(); setReference(''); }
@@ -467,32 +496,29 @@ if (form) {
     try { await navigator.clipboard.writeText($('#done-message').textContent); status.textContent = 'Текст заявки скопирован.'; }
     catch { const range = document.createRange(); range.selectNodeContents($('#done-message')); getSelection().removeAllRanges(); getSelection().addRange(range); status.textContent = 'Текст выделен — скопируйте его.'; }
   });
-  $('#done-new').addEventListener('click', () => { done.hidden = true; form.hidden = false; fields.task.focus(); });
+  $('#done-new').addEventListener('click', () => { done.hidden = true; form.hidden = false; name.focus(); });
 
   /* любая кнопка «Обсудить…» ведёт к форме и подставляет формат и ориентир */
   document.addEventListener('click', e => {
     const trigger = e.target.closest('[data-contact]');
     if (!trigger) return;
     e.preventDefault();
-    if (dlg?.open) dlg.close();
     if (menu?.open) menu.close();
     if (trigger.dataset.kind) { const radio = $$('input[name="kind"]', form).find(r => r.value === trigger.dataset.kind); if (radio) radio.checked = true; }
     if (trigger.dataset.ref) setReference(trigger.dataset.ref);
+    save();
     done.hidden = true; form.hidden = false;
     $('#contact').scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth'});
-    setTimeout(() => fields.task.focus({preventScroll: true}), reduced.matches ? 0 : 700);
+    setTimeout(() => name.focus({preventScroll: true}), reduced.matches ? 0 : 700);
   });
 }
 
-watch();
-/* Со страницы цен выбранный формат попадает в черновик заявки на главной */
+/* Со страниц цен и кейсов выбранный формат и кейс попадают в черновик заявки на главной */
 if (!form) document.addEventListener('click', e => {
-  const link = e.target.closest('a[data-kind]');
+  const link = e.target.closest('a[data-kind], a[data-ref]');
   if (!link) return;
-  try {
-    const draft = JSON.parse(sessionStorage.getItem('hikari-brief') || '{}');
-    draft.kind = link.dataset.kind;
-    sessionStorage.setItem('hikari-brief', JSON.stringify(draft));
-  } catch {}
+  writeDraft({kind: link.dataset.kind || '', ref: link.dataset.ref || ''});
 });
+
+watch();
 })();
