@@ -24,7 +24,7 @@
   <form method="dialog" class="overture-skip"><button type="submit">Пропустить</button></form>
 </dialog>
 <script>
-(function(){var d=document.documentElement,o=document.getElementById('overture');try{if(sessionStorage.getItem('hikari-intro')||location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches||!o.showModal)return;sessionStorage.setItem('hikari-intro','1');d.classList.add('intro-on');d.style.setProperty('--intro-delay',matchMedia('(max-width: 740px)').matches?'1s':'1.7s');o.showModal()}catch(e){}})();
+(function(){var d=document.documentElement,o=document.getElementById('overture');try{if(location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches||!o.showModal)return;d.classList.add('intro-on');d.style.setProperty('--intro-delay',matchMedia('(max-width: 740px)').matches?'1s':'1.7s');o.showModal()}catch(e){}})();
 </script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
